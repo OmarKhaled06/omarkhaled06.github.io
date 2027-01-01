@@ -42,7 +42,7 @@ p{margin:0;max-width:64ch}a{color:inherit}canvas{display:block;width:100%}
 .nav b{font-stretch:118%;white-space:nowrap}.nav div div{display:flex;gap:clamp(14px,3vw,30px)}
 .nav a{text-decoration:none;font-size:15px;line-height:44px}.nav a:hover{color:var(--gold)}
 @media(max-width:600px){.nav b{display:none}.nav a{font-size:14px}.nav div div{gap:8px}.nav div div{width:100%;justify-content:space-between}}
-.hero{position:relative;height:580vh}
+.hero{position:relative;height:620vh}
 .full{position:sticky;top:61px;height:calc(100svh - 61px);min-height:520px;overflow:hidden}
 .full canvas{position:absolute;inset:0;height:100%}
 .hero .top{padding:clamp(36px,9vh,110px) max(5vw,16px) 0;position:relative;z-index:1;width:100%;transform-origin:20% 30%}
@@ -412,7 +412,7 @@ const draw={
 // Scroll motion. Positions come from layout (offsetTop), so moving things never disturbs the measurement.
 const all$=q=>[...document.querySelectorAll(q)], topOf=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
 const S0={y:-1,vh:0,dirty:1,free:[0,0,0,0,0],low:600}, parts=[];
-const nav=document.querySelector('.nav'), links=all$('.nav a'), heroBox=$('top'), heroText=heroBox.querySelector('.top'), scenes=all$('.scene'), modes=all$('#modes button'), rail=$('rail'), hold=rail.firstElementChild, track=$('track'), panels=[...track.children], LAST=4.25, jobs=all$('.job'), anchors=all$('.anc'), line=document.querySelector('.line'), rows=all$('.line .row'), grid=document.querySelector('.cg');
+const nav=document.querySelector('.nav'), links=all$('.nav a'), heroBox=$('top'), heroText=heroBox.querySelector('.top'), scenes=all$('.scene'), modes=all$('#modes button'), rail=$('rail'), hold=rail.firstElementChild, track=$('track'), panels=[...track.children], jobs=all$('.job'), anchors=all$('.anc'), line=document.querySelector('.line'), rows=all$('.line .row'), grid=document.querySelector('.cg');
 // from/to: how far up the screen the element's top is when its move starts and ends (1 = bottom edge)
 const move=(els,fn,from=1,to=.55)=>els.forEach((el,i)=>parts.push({el,fn,i,from,to}));
 move(all$('main h2, #contact h2'),(e,q,i,w)=>e.style.translate=`${-q*Math.max(12,w*.045)}px ${q*50}px`,1,.7);
@@ -452,6 +452,52 @@ const dye=y=>{const b=ground(y);tone.bg=b;const line=css(mixc(b,[205,186,158],.2
 // A probe that ignores the phone's address bar sliding in and out, so the page never jumps.
 const probe=document.body.appendChild(document.createElement('div'));probe.style.cssText='position:fixed;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
 const spaces=()=>{const m=$('modes').offsetHeight;S0.low=heroBox.firstElementChild.offsetHeight-(m?m-26:8);S0.free=[heroText.offsetHeight,...scenes.map(c=>c.offsetTop+c.offsetHeight)]};
+// Opening: each scene holds still for a while, so the text stays readable, and the dissolve happens only between holds.
+// KNOTS: [scroll position in % of a screen, scene number]. STOPS: where each scene rests.
+const KNOTS=[[0,0],[6,.02],[78,.98],[132,1.02],[204,1.98],[258,2.02],[330,2.98],[384,3.02],[456,3.98],[518,4]], STOPS=[0,105,231,357,516], END=518;
+const sceneAt=y=>{const v=y/S0.hero*END;let i=KNOTS.findIndex(k=>k[0]>v);if(i<0)return 4;if(i<1)return 0;const[a,A]=KNOTS[i-1],[b,B]=KNOTS[i],u=(v-a)/(b-a);return mix(A,B,(u+smooth(0,1,u))/2)};
+const px=v=>v/END*S0.hero, scrollOf=g=>{const i=Math.max(1,KNOTS.findIndex(k=>k[1]>=g)),[a,A]=KNOTS[i-1],[b,B]=KNOTS[i];return px(a+(b-a)*(g-A)/(B-A))};
+const edge=(i,dir)=>px(i?KNOTS[dir>0?i*2+1:i*2][0]:dir>0?6:0);
+// Wheel and trackpad: one swipe moves to the next scene and waits there. P.to is where the page is gliding.
+const P={on:0,pos:0,to:0,v:0,at:-1,dir:1,come:0,seen:0,size:0,up:0,set:0,idle:0,touch:0};
+const glideTo=(y,at,dir)=>{if(!P.on){P.on=1;P.pos=scrollY;P.v=0;P.set=scrollY}P.to=y;P.at=at;P.dir=dir;P.come=0};
+const glide=dt=>{if(!P.on)return;if(Math.abs(scrollY-P.set)>4){P.on=0;return} // something else moved the page
+  const v=P.pos/S0.hero*END,mid=KNOTS.some((k,i)=>i%2&&v>k[0]&&v<KNOTS[i+1]?.[0]),top=S0.vh*(P.pos>=S0.hero?12:mid?1.05:3.4),far=P.to-P.pos,want=Math.max(-top,Math.min(top,far/.11));
+  P.v+=(want-P.v)*(1-Math.exp(-dt/.07));let go=P.v*dt;if(Math.abs(go)>Math.abs(far))go=far;P.pos+=go;
+  if(P.at>=0&&!P.come&&P.pos>=edge(P.at,-1)-1&&P.pos<=edge(P.at,1)+1)P.come=performance.now();
+  if(Math.abs(P.to-P.pos)<.4)P.pos=P.to;
+  scrollTo({top:P.pos,behavior:'instant'});P.set=scrollY;if(P.pos===P.to&&Math.abs(P.v)<40)P.on=0};
+if(!still)heroBox.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!S0.hero||!e.cancelable)return;
+  const y=P.on?P.pos:scrollY,d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?S0.vh:1),dir=Math.sign(d),n=performance.now(),at=e.timeStamp;if(!d||y>S0.hero+S0.vh*.9||(dir<0&&y<=0))return;
+  e.preventDefault();
+  const size=Math.abs(d),fresh=at-P.seen>140;P.up=size>=P.size?P.up+1:0;const kept=size===P.size&&size>=50||P.up>2&&size>5;P.seen=at;P.size=size; // a fading swipe never counts as a new one
+  if(P.at>=0){ // resting at a scene, or on the way to one
+    if(dir!==P.dir&&size>3){if(!P.come)P.to=P.pos}
+    else if(!P.come||n-P.come<380||!(fresh||kept||n-P.come>3000))return}
+  let to=P.on&&P.at<0?P.to:y;
+  for(let i=0;i<5;i++)if(to>=edge(i,-1)-1&&to<=edge(i,1)+1&&!(i===4&&dir<0&&to<edge(4,-1)+1))to=dir>0?Math.max(to,edge(i,1)):Math.min(to,edge(i,-1));
+  const next=Math.max(0,to+d);P.at=-1;
+  for(let i=dir>0?1:4;dir>0?i<5:i>=0;i+=dir){const a=edge(i,-dir);if(dir>0?to<a-1&&next>=a:to>a+1&&next<=a)return glideTo(px(STOPS[i]),i,dir)}
+  glideTo(next,-1,dir)},{passive:false});
+// If scrolling stops halfway through a dissolve, finish it in the direction it was going.
+const settle=()=>{if(P.on||P.touch||!S0.hero)return;const y=scrollY,v=y/S0.hero*END;for(let i=0;i<4;i++){const a=i?KNOTS[i*2+1][0]:6,b=KNOTS[i*2+2][0];if(v>a+.5&&v<b-.5){const u=(v-a)/(b-a),n=P.dir>0?(u>.07?i+1:i):(u<.93?i:i+1),t=px(STOPS[n]);glideTo(t,n,n>i?1:-1);return}}};
+if(!still){let was=scrollY;
+  addEventListener('scroll',()=>{const y=scrollY;if(!P.on&&Math.abs(y-was)>.5)P.dir=y>was?1:-1;was=y;clearTimeout(P.idle);P.idle=setTimeout(settle,170)},{passive:true});
+  addEventListener('touchstart',()=>{P.touch=1;if(scrollY>=S0.hero)P.on=0},{passive:true});
+  ['touchend','touchcancel'].forEach(t=>addEventListener(t,e=>{if(e.touches.length)return;P.touch=0;clearTimeout(P.idle);P.idle=setTimeout(settle,170)},{passive:true}));
+  addEventListener('keydown',e=>{const k=e.key,down=k==='PageDown'||k===' '&&!e.shiftKey,up=k==='PageUp'||k===' '&&e.shiftKey;if(!(down||up)||e.target.closest('a,button,input,summary')||scrollY>=S0.hero)return;
+    const v=Math.round(scrollY/S0.hero*END),t=down?STOPS.find(s=>s>v+30):STOPS.findLast(s=>s<v-30);if(t===undefined)return;e.preventDefault();const i=STOPS.indexOf(t);glideTo(px(t),i,down?1:-1)})}
+// Touch: the finger drives the dissolve, and letting go finishes it. One swipe is one scene, however fast.
+let F=null;
+if(!still){heroBox.addEventListener('touchstart',e=>{F=e.touches.length===1&&S0.hero&&scrollY<S0.hero-1?{x:e.touches[0].clientX,y:e.touches[0].clientY,go:0,d:0}:null},{passive:true});
+  heroBox.addEventListener('touchmove',e=>{if(!F||F.go<0)return;const t=e.touches[0],d=F.y-t.clientY;
+    if(!F.go){const dir=Math.sign(d),y=P.on?P.pos:scrollY;if(!d&&t.clientX===F.x)return;
+      if(e.touches.length>1||!e.cancelable||Math.abs(t.clientX-F.x)>Math.abs(d)||(dir<0&&y<=2)||(dir>0&&y>=edge(4,-1)-1)){F.go=-1;P.on=0;return} // let the browser handle these
+      F.dir=dir;F.from=y;F.back=y;for(let i=0;i<5;i++)if(y>=edge(i,-1)-1&&y<=edge(i,1)+1){F.from=edge(i,dir);F.back=px(STOPS[i])}
+      F.next=dir>0?STOPS.findIndex(s=>px(s)>F.from+1):STOPS.findLastIndex(s=>px(s)<F.from-1);F.end=px(STOPS[F.next]);F.go=1}
+    if(e.cancelable)e.preventDefault();F.d=d*F.dir;const to=F.from+Math.max(0,F.d)*1.25*F.dir;glideTo(F.dir>0?Math.min(to,F.end):Math.max(to,F.end),-1,F.dir)},{passive:false});
+  const lift=()=>{if(F?.go>0)F.d>18?glideTo(F.end,F.next,F.dir):glideTo(F.back,-1,-F.dir);F=null};heroBox.addEventListener('touchend',lift);heroBox.addEventListener('touchcancel',lift)}
 const measure=()=>{const viewH=probe.offsetHeight||innerHeight;spaces();jobs.forEach(j=>j.style.minHeight='');if(getComputedStyle(jobs[0]).position==='sticky'){const tall=Math.max(...jobs.map(j=>j.offsetHeight));jobs.forEach(j=>j.style.minHeight=tall+'px')} // equal cards, so a covered one never peeks out below
   
   let useRail=viewH>=600;rail.classList.toggle('on',useRail);
@@ -462,17 +508,17 @@ const measure=()=>{const viewH=probe.offsetHeight||innerHeight;spaces();jobs.for
   S0.vh=viewH;S0.w=innerWidth;S0.max=document.documentElement.scrollHeight-viewH;
   const cgTop=topOf(grid);parts.forEach(p=>p.top=p.el.parentElement===grid&&S0.w>600?cgTop:topOf(p.el));
   S0.hero=heroBox.offsetHeight-heroBox.firstElementChild.offsetHeight;S0.anc=anchors.map(topOf);
-  S0.keys=[[0,BLACK],[.3/LAST*S0.hero,BLACK]];[brown(.25),brown(.5),brown(.75),BROWN].forEach((c,i)=>S0.keys.push([(i+.8)/LAST*S0.hero,c],[(i+1.25)/LAST*S0.hero,c]));
+  S0.keys=[[0,BLACK],[scrollOf(.3),BLACK]];[brown(.25),brown(.5),brown(.75),BROWN].forEach((c,i)=>S0.keys.push([scrollOf(i+.8),c],[i<3?scrollOf(i+1.25):S0.hero,c]));
   [['experience',BLACK],['work',brown(.6)],['projects',BLACK],['certs',BROWN],['education',BLACK],['skills',brown(.5)],['contact',BLACK]].forEach(([id,c])=>{const e=$(id),a=topOf(e);S0.keys.push([a-S0.vh*.35,c],[Math.max(a-S0.vh*.34,a+e.offsetHeight-S0.vh*.8),c])});
   S0.keys.sort((a,b)=>a[0]-b[0]);S0.line=topOf(line);S0.lh=line.offsetHeight;S0.rows=rows.map(topOf);S0.stack=getComputedStyle(jobs[0]).position==='sticky';
   S0.sec=links.map(a=>topOf($(a.hash.slice(1))));S0.dirty=1};
 const scrollStep=()=>{
-  const goal=scrollY;if(!S0.dirty&&Math.abs(goal-S0.y)<.3)return;
-  S0.y=S0.y<0||Math.abs(goal-S0.y)<.6?goal:S0.y+(goal-S0.y)*.16;S0.dirty=0;
+  const goal=P.on?P.pos:scrollY;if(!S0.dirty&&Math.abs(goal-S0.y)<.3)return;
+  S0.y=P.on||S0.y<0||Math.abs(goal-S0.y)<.6?goal:S0.y+(goal-S0.y)*.16;S0.dirty=0;
   const y=S0.y,{vh,w}=S0;H.y=y;dye(y);
   nav.style.setProperty('--read',clamp(y/S0.max));
   const at=y>S0.max-4?links.length-1:S0.sec.findLastIndex(v=>v<y+vh*.4);links.forEach((a,i)=>i===at?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
-  H.g=Math.min(4,y/S0.hero*LAST);
+  H.g=sceneAt(y);
   if(y<S0.hero+vh){const o=smooth(0,.62,H.g);heroText.style.transform=`translate3d(0,${-o*vh*.12}px,0) scale(${1+o*o*3.2})`;heroText.style.opacity=1-smooth(.18,.6,H.g);heroText.style.visibility=H.g>.6?'hidden':'visible';
     scenes.forEach((c,i)=>{const d=H.g-(i+1),v=i===3&&d>0?1:1-smooth(.32,.5,Math.abs(d));c.style.opacity=v;c.style.visibility=v?'visible':'hidden';c.style.transform=`translate3d(${-d*w*.5}px,0,0) scale(${1+Math.max(0,d)*.5})`;
       [...c.lastElementChild.children].forEach((r,n)=>{const q=1-smooth(-.42+n*.06,-.2+n*.06,d);r.style.opacity=1-q;r.style.translate=`${q*90}px 0`})}); // lines arrive one after another
@@ -484,7 +530,7 @@ const scrollStep=()=>{
   const mark=y+vh*.62;line.style.setProperty('--read',clamp((mark-S0.line-36)/(S0.lh-56)));rows.forEach((r,i)=>r.classList.toggle('lit',mark>S0.rows[i]+30));
 };
 const jump=(y,soft=true)=>scrollTo({top:y,behavior:soft?'smooth':'instant'});
-modes.forEach((b,i)=>b.onclick=()=>jump((i+1)/LAST*S0.hero+2));
+modes.forEach((b,i)=>b.onclick=()=>jump(px(STOPS[i+1])));
 // Panels sit off screen sideways, so links and keyboard focus move the page to the right one.
 const toPanel=(a,soft)=>{const i=panels.indexOf(a);if(!S0.slide||i<0)return false;const x=S0.pan[i][0]+S0.pan[i][1]/2-S0.w/2;jump(S0.rail-61+clamp(x/S0.slide)*S0.run,soft);return true};
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p-"]');if(a&&toPanel($(a.hash.slice(1)),true))e.preventDefault()});
@@ -500,7 +546,7 @@ const paint=(o,t)=>{const w=o.el.clientWidth,h=o.el.clientHeight;if(!w||!h)retur
 const sizeWatch=new ResizeObserver(es=>es.forEach(({target:c})=>{const o=c._o;o.d=Math.min(2,devicePixelRatio||1);c.width=c.clientWidth*o.d;c.height=c.clientHeight*o.d;paint(o,still?7:performance.now()/1000)}));
 const seeWatch=new IntersectionObserver(es=>es.forEach(e=>live[e.isIntersecting?'add':'delete'](e.target._o)));
 all.forEach(o=>{sizeWatch.observe(o.el);seeWatch.observe(o.el)});
-if(!still){const loop=n=>{live.forEach(o=>o.d&&paint(o,n/1000));scrollStep();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+if(!still){let then=0;const loop=n=>{glide(Math.min(.05,(n-then)/1000));then=n;live.forEach(o=>o.d&&paint(o,n/1000));scrollStep();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
 const setCtx=on=>{$('demo').classList.toggle('on',on);$('alone').setAttribute('aria-pressed',!on);$('ctx').setAttribute('aria-pressed',on);$('score').textContent=on?'+1.00':'−0.02';
   $('read').textContent=on?'A language model that also reads the question calls it fully hawkish: no pause is coming. S&P 500 futures fell 0.37% in the next minute.':'A model that reads only this sentence calls it neutral. It contains no typical hawkish words.'};
