@@ -148,7 +148,7 @@ p{margin:0;max-width:64ch}a{color:inherit}canvas{display:block;width:100%}
     <h2>When the Fed Speaks</h2>
     <p>My bachelor thesis asks what moves markets when the Fed Chair answers reporters: the words, or the tone of voice?</p>
     <p><strong>It is the words.</strong> More hawkish answers (pointing to higher rates) went with slightly lower S&amp;P 500 futures. Tone of voice showed no measurable effect.</p>
-    <p class="soft">I built the full pipeline in Python: Whisper for transcripts, a speaker filter to keep only the Chair, large language models for the words, wav2vec 2.0 for the voice, and regression against one-minute prices.</p>
+    <p class="soft">I built the full pipeline in Python. Whisper made the transcripts and a speaker filter kept only the Chair. I then scored his words in two ways: a <b class="kw">fine-tuned language model</b> (RoBERTa-large) that reads each sentence alone, and a <b class="kw">context-aware LLM</b> (Gemma 4 31B) that also reads the reporter’s question. wav2vec 2.0 measured the voice, and regression tested both against one-minute prices.</p>
     <dl class="nums"><div><dt>press conferences, 2011 to 2026</dt><dd>93</dd></div><div><dt>sentences scored</dt><dd>25,525</dd></div><div><dt>answers tested against prices</dt><dd>2,125</dd></div></dl>
     <p class="small soft" style="margin-top:24px">The effect is small: 0.69 basis points per standard deviation, p = 0.021, or 0.126 when corrected across all six tests. It is an association, not proof of cause. Thesis defense: January 2027.</p>
     <!-- swap this link for the journal page once the paper is published -->
@@ -163,7 +163,7 @@ p{margin:0;max-width:64ch}a{color:inherit}canvas{display:block;width:100%}
     <div class="scale"><div class="pin"><b id="score">−0.02</b></div></div>
     <div class="ends"><span>Dovish −1</span><span>Hawkish +1</span></div>
     <p class="read" id="read" aria-live="polite">A model that reads only this sentence calls it neutral. It contains no typical hawkish words.</p>
-    <p class="small soft">One real example from the thesis. The two scores come from different models: RoBERTa-large and Gemma 4 31B.</p>
+    <p class="small soft">One real example from the thesis. The first score comes from the fine-tuned model (RoBERTa-large), the second from the context-aware LLM (Gemma 4 31B).</p>
   </div>
 </div>
 <style>
@@ -279,6 +279,7 @@ p{margin:0;max-width:64ch}a{color:inherit}canvas{display:block;width:100%}
 .contact .mail{display:block;font-size:clamp(21px,4.6vw,50px);font-weight:700;font-stretch:112%;line-height:1.15;margin:22px 0 28px;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:.16em;overflow-wrap:anywhere}
 .contact canvas{position:absolute;left:0;bottom:0;height:130px}
 footer{background:var(--deep);padding:22px max(5vw,16px);font-size:15px;color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:center}footer a{line-height:44px}
+#work .kw{color:var(--ink,#eaf4f1);font-weight:600}
 </style>
 <section class="band contact" id="contact"><div class="in">
   <h2>Let’s talk</h2><p class="soft" style="margin-top:14px">Email is the best way to reach me.</p>
@@ -500,7 +501,7 @@ const W={th:['work','Fed thesis'],hk:['hackathon','Finance hackathon'],cc:['m-cc
 const S={
  'Python':{th:'The full pipeline, from audio to regression',hk:'Stock screening and backtest',sg:'Clustering and charts',st:'Cleaning, features and models',cb:'Large-scale analysis with PySpark',sx:'Data collection, maps and models'},
  'Machine learning':{sg:'K-Means, hierarchical and Gaussian mixture clustering',st:'Decision tree, random forest and XGBoost',sx:'Four models compared and tuned'},
- 'Deep learning and NLP':{th:'Fine-tuned BERT, RoBERTa and ModernBERT; compared three open language models'},
+ 'Deep learning and NLP':{th:'Fine-tuned BERT, RoBERTa and ModernBERT; built context-aware scoring with an open LLM'},
  'Finance and econometrics':{th:'Regression of S&amp;P 500 and Treasury futures on Fed language, with fixed effects',hk:'Portfolio selection with Sharpe ratio and correlation',bk:'Credit risk and exposure reporting',fy:'FinTech solution for financial inclusion'},
  'Business intelligence':{dw:'Star schema, DAX measures and persona dashboards',bk:'KPI dashboards for Central Bank reporting',lk:'AI-assisted performance reports',hr:'Training and performance dashboards'},
  'Statistics':{th:'Regression with fixed effects and corrected p-values',hk:'Sharpe ratio, correlation and ARIMA forecasts'},
