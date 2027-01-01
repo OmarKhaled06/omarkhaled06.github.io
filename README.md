@@ -1,1 +1,3 @@
-# omarkhaled06.github.io
+# Omar Khaled
+
+Personal website: https://omarkhaled06.github.io/

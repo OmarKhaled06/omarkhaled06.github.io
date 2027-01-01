@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Omar Khaled | Data science and AI</title>
+<meta name="description" content="Omar Khaled: data science and AI with a focus on finance. Internships, projects, bachelor thesis and certificates.">
+<link rel="canonical" href="https://omarkhaled06.github.io/">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="photo.jpg">
+<meta name="theme-color" content="#000000">
+<meta property="og:type" content="website"><meta property="og:url" content="https://omarkhaled06.github.io/">
+<meta property="og:title" content="Omar Khaled | Data science and AI"><meta property="og:description" content="Omar Khaled: data science and AI with a focus on finance. Internships, projects, bachelor thesis and certificates.">
+<meta property="og:image" content="https://omarkhaled06.github.io/preview.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+/* Plan: loose data points that arrange themselves into useful things. Black ground that warms to one dark brown and back as you scroll; coral, gold and ice on top. */
+:root{--bg:#000;--deep:#060605;--lift:#0e0d0b;--line:#2d2923;--ink:#eaf4f1;--soft:#a9c6c4;--coral:#ff6450;--gold:#f3c46a;--ice:#8fd6d2}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-stretch:118%;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
+h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:22px;line-height:1.2}
+p{margin:0;max-width:64ch}a{color:inherit}canvas{display:block;width:100%}
+.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
+.soft{color:var(--soft)}.small{font-size:14px;line-height:1.5}
+.btn{gap:9px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 16px/1.2 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.btn:hover{background:var(--ink);color:var(--deep)}.btn.main{background:var(--coral);border-color:var(--coral);color:#260703}.btn.main:hover{background:#ff8474;border-color:#ff8474}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.nav::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:3px;background:var(--coral);transform-origin:left;transform:scaleX(var(--read,0))}.nav a{transition:color .3s}.nav a[aria-current]{color:var(--gold)}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:0 max(5vw,16px)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:20px;min-height:60px}
+.nav b{font-stretch:118%;white-space:nowrap}.nav div div{display:flex;gap:clamp(14px,3vw,30px)}
+.nav a{text-decoration:none;font-size:15px;line-height:44px}.nav a:hover{color:var(--gold)}
+@media(max-width:600px){.nav b{display:none}.nav a{font-size:14px}.nav div div{gap:8px}.nav div div{width:100%;justify-content:space-between}}
+.hero{position:relative;height:580vh}
+.full{position:sticky;top:61px;height:calc(100svh - 61px);min-height:520px;overflow:hidden}
+.full canvas{position:absolute;inset:0;height:100%}
+.hero .top{padding:clamp(36px,9vh,110px) max(5vw,16px) 0;position:relative;z-index:1;width:100%;transform-origin:20% 30%}
+.scene{position:absolute;z-index:1;left:max(5vw,16px);right:max(5vw,16px);top:clamp(24px,6vh,64px);max-width:1180px;margin:auto;opacity:0;visibility:hidden;pointer-events:none}
+.scene dl{margin:clamp(16px,3.2vh,34px) 0 0;max-width:430px;display:grid;gap:clamp(9px,1.9vh,20px)}.scene dt{font-weight:700;font-size:clamp(17px,1.7vw,21px);line-height:1.25;color:var(--gold)}.scene dd{margin:2px 0 0;font-size:clamp(15px,1.35vw,18px);line-height:1.4}
+@media(max-width:860px){.scene{top:22px}.scene dl{max-width:none}}@media(min-width:600px) and (max-width:860px){.scene dl{grid-template-columns:1fr 1fr;gap:16px 28px}}
+.scene h2{font-size:clamp(42px,8.6vw,112px);font-stretch:125%;font-weight:800;letter-spacing:-.03em;line-height:.95}.scene p{margin-top:16px;font-size:clamp(17px,1.9vw,22px);line-height:1.4;max-width:36ch}
+@media(prefers-reduced-motion:reduce){.hero{height:auto}.full{position:relative;top:0}.scene,.modes{display:none!important}}
+.hero h1{font-size:clamp(46px,9.4vw,116px);font-stretch:125%;font-weight:800;letter-spacing:-.03em;line-height:.95}
+.greet{display:flex;align-items:center;gap:clamp(14px,1.8vw,24px);margin:22px 0 14px}.greet img{flex:none;width:clamp(84px,10.5vw,138px);height:auto;aspect-ratio:1;border-radius:50%;border:3px solid var(--coral);background:#857a78}
+.hero .lead{font-size:clamp(20px,2vw,25px);line-height:1.3;margin:0;max-width:24ch;font-weight:600;text-wrap:balance}.hero .btn:not(.main):not(:hover){background:var(--bg)}@media(max-width:860px){.hero .top{padding-top:clamp(22px,4.5vh,48px)}}@media(max-width:600px){.hero .lead{font-size:18px}.greet{margin:16px 0 10px}}.wave-hand{display:inline-block;font-size:1.45em;line-height:.9;vertical-align:-.08em;transform-origin:70% 75%;animation:hey 4.5s ease-in-out .6s infinite}.hero .lead:hover .wave-hand{animation-duration:1.6s}@keyframes hey{0%,45%,100%{rotate:0deg}6%,18%,30%{rotate:18deg}12%,24%,36%{rotate:-12deg}}
+.hero .hi{font-size:clamp(16px,1.6vw,19px);line-height:1.45;color:var(--soft);margin-bottom:24px;max-width:40ch}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.modes{position:absolute;z-index:2;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 16px;padding:34px max(5vw,16px) 18px;background:linear-gradient(transparent,var(--bg) 40px)}
+.modes button{min-height:48px;padding:8px 0;background:none;border:0;border-top:3px solid var(--line);color:var(--soft);font:600 16px/1.25 Archivo,Arial,sans-serif;text-align:left;cursor:pointer;transition:color .4s,border-color .4s}
+.modes button:hover{color:var(--ink)}.modes button[aria-pressed=true]{color:var(--ink);border-color:var(--coral)}
+@media(max-width:600px){.modes{grid-template-columns:1fr 1fr}.modes button{font-size:15px}}
+.cap{position:absolute;bottom:14px;font-size:14px;color:var(--soft)}
+.cap.l{left:max(5vw,16px);color:var(--gold)}.cap.r{right:max(5vw,16px);color:#ff9587}
+.proof{background:var(--deep);padding:26px max(5vw,16px)}
+.proof ul{list-style:none;margin:auto;padding:0;max-width:1180px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px 28px}
+.proof b{display:block;font-size:19px;line-height:1.25;font-stretch:112%}.proof span{font-size:15px;color:var(--soft);line-height:1.4;display:block;margin-top:4px}
+@media(max-width:800px){.proof ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><!-- Font Awesome Free 6.5.2, CC BY 4.0, fontawesome.com/license/free --><symbol id="li" viewBox="0 32 448 448"><path fill="#fff" d="M30 62h388v388H30z"/><path fill="#0a66c2" d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/></symbol><symbol id="gh" viewBox="0 0 496 512"><path fill="currentColor" d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/></symbol></svg>
+<nav class="nav" aria-label="Main"><div class="in"><b>Omar Khaled</b><div><a href="#experience">Experience</a><a href="#projects">Projects</a><a href="#certs">Certificates</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></div></nav>
+
+<style>
+@media(max-width:350px){.nav{padding:0 10px}.nav a{font-size:12.5px}.nav div div{gap:4px}}
+@media(max-width:600px) and (max-height:680px){.greet img{width:70px}.hero .lead{font-size:17px}.hero .hi{font-size:15px;margin-bottom:16px}.scene h2{font-size:36px}.scene{top:16px}.scene dl{margin-top:12px;gap:8px}}
+@media(max-width:600px) and (max-height:620px){.modes{display:none}.hero h1{font-size:42px}}
+@media(max-height:500px) and (min-width:560px){.full{min-height:0}.modes{display:none}.hero .top{padding-top:14px}.hero h1{font-size:42px}.greet{margin:10px 0 8px}.greet img{width:64px}.hero .lead{font-size:16px;max-width:30ch}.hero .hi{font-size:15px;margin-bottom:12px}.scene{top:12px}.scene h2{font-size:36px}.scene dl{max-width:56vw;grid-template-columns:1fr 1fr;gap:8px 22px;margin-top:12px}.scene dt{font-size:16px}.scene dd{font-size:14px}}
+</style>
+<header class="hero" id="top"><div class="full">
+  <canvas id="hero" role="img" aria-label="Animated 3D illustration: a globe of data points becomes a database, a neural network, a city of bars and a rising market surface as you scroll"></canvas>
+  <div class="top"><div class="in">
+    <h1>Omar Khaled</h1>
+    <div class="greet"><img src="photo.jpg" width="440" height="440" alt="Omar Khaled, smiling, in glasses and a burgundy sweater with a shirt and tie"><p class="lead">Hey there! <span class="wave-hand" aria-hidden="true">👋</span><br>Welcome to my personal website. Thanks for taking the time to get to know me.</p></div>
+    <p class="hi">I work on data science and AI, with a focus on finance. Scroll down and I’ll show you around.</p>
+    <div class="acts"><a class="btn main" href="https://drive.google.com/file/d/1tJpPa2XropqmDy2kpjBbJCgRXZJMqG0M/view?usp=sharing"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7"/></svg>View my CV</a><a class="btn" href="https://www.linkedin.com/in/omar-khaled-13j2006"><svg width="22" height="22" aria-hidden="true"><use href="#li"/></svg>LinkedIn</a></div>
+  </div></div>
+  <div class="scene"><h2>Experience</h2><dl><div><dt>Link Development</dt><dd>Data engineering: data models, ETL pipelines and AI-assisted reports.</dd></div><div><dt>Al Futtaim Group</dt><dd>IT: networks, servers and data centers.</dd></div><div><dt>Al Arab Bank</dt><dd>Credit analysis: risk dashboards for Central Bank reporting.</dd></div></dl></div>
+  <div class="scene"><h2>Projects</h2><dl><div><dt>Data warehouse</dt><dd>22 tables of retail data turned into 4 dashboards.</dd></div><div><dt>Machine learning</dt><dd>Customer clustering, and predicting startup failures and rocket landings.</dd></div><div><dt>Big data</dt><dd>1.3 million New York bike trips.</dd></div><div><dt>Apps and cloud</dt><dd>Campus repairs, bill payments and a website that scales itself.</dd></div></dl></div>
+  <div class="scene"><h2>Bachelor thesis</h2><dl><div><dt>The question</dt><dd>When the Fed Chair speaks, do markets follow the words or the voice?</dd></div><div><dt>The work</dt><dd>93 press conferences and 25,525 sentences, scored with deep learning.</dd></div><div><dt>The answer</dt><dd>The words. Tone of voice showed no measurable effect.</dd></div></dl></div>
+  <div class="scene"><h2>Certificates</h2><dl><div><dt>IBM</dt><dd>Data Science, plus Data Analysis and Visualization.</dd></div><div><dt>Google</dt><dd>AI Essentials and Prompting Essentials.</dd></div><div><dt>AWS</dt><dd>Academy Cloud Foundations.</dd></div><div><dt>SAP</dt><dd>Business Data Cloud.</dd></div></dl></div>
+  <div class="modes" id="modes" role="group" aria-label="Overview"><button>Experience</button><button>Projects</button><button>Bachelor thesis</button><button>Certificates</button></div>
+</div></header>
+<section class="proof" aria-label="Highlights"><ul>
+  <li><b>Three internships</b><span>Data engineering, credit analysis and IT</span></li>
+  <li><b>DAAD Merit Scholar</b><span>HTW Berlin and the German Academic Exchange Service</span></li>
+  <li><b>Six certificates</b><span>From IBM, Google, AWS and SAP</span></li>
+  <li><b>Graduating June 2027</b><span>BSc Business Informatics, German International University</span></li>
+</ul></section>
+
+<style>
+.thesis{background:var(--lift);padding-top:20px}.wave{position:relative;height:230px;margin:0 calc(-1*max(5vw,16px)) 44px}.wave canvas{height:190px}.wave .cap{bottom:6px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,72px);align-items:start}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.thesis h2+p{margin-top:20px}.thesis p+p{margin-top:14px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:30px 0 0}
+.nums dt{font-size:14px;color:var(--soft);line-height:1.35}.nums dd{margin:0 0 4px;font-size:clamp(26px,3.4vw,38px);font-weight:700;font-stretch:112%;line-height:1;font-variant-numeric:tabular-nums}
+.nums div{display:flex;flex-direction:column-reverse;justify-content:flex-end}
+.demo{background:var(--deep);border-radius:10px;padding:clamp(20px,3vw,34px)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:8px;padding:4px;margin:18px 0 24px}
+.seg button{min-height:46px;border:0;border-radius:6px;background:none;color:var(--soft);font:600 15px/1.2 Archivo,Arial,sans-serif;cursor:pointer;padding:6px 10px;transition:background .25s,color .25s}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.ask{transition:opacity .4s;opacity:.6}.on .ask{opacity:1}
+.say{font-size:clamp(20px,2.3vw,25px);line-height:1.3;font-weight:600;margin-top:16px}
+.scale{position:relative;height:14px;border-radius:7px;margin:64px 0 10px;background:linear-gradient(90deg,var(--gold),#35646a 50%,var(--coral))}
+.pin{position:absolute;top:-10px;left:49%;width:6px;height:34px;margin-left:-3px;border-radius:3px;background:var(--ink);transition:left .9s cubic-bezier(.3,1.4,.5,1)}
+.pin b{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:18px;line-height:1.1;transition:transform .6s}
+.on .pin{left:calc(100% - 3px)}.on .pin b{transform:translateX(-96%)}
+.ends{display:flex;justify-content:space-between;font-size:14px;color:var(--soft)}
+.read{margin-top:20px;min-height:5em}
+</style>
+<main>
+<style>
+.anc{display:block;scroll-margin-top:100px}
+.job{background:var(--lift);border-radius:14px;margin-bottom:28px;transform-origin:50% 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr) 170px;gap:24px clamp(24px,4vw,52px);padding:clamp(20px,3vw,36px)}
+#experience h2{margin-bottom:34px}.job canvas{height:230px;background:var(--deep);border-radius:10px}
+.job time{color:var(--gold);font-weight:600;font-size:16px}.job h3{font-size:25px;margin:4px 0 12px}.job h3 span{display:block;font-weight:500;font-stretch:100%;font-size:18px;color:var(--soft);margin-top:4px}
+.job ul{margin:14px 0;padding-left:20px;max-width:62ch}.job li{margin:7px 0}.job li::marker{color:var(--coral)}
+.job dl{margin:0;display:flex;flex-direction:column;gap:22px}.job dl div{display:flex;flex-direction:column-reverse;justify-content:flex-end}.job dd{margin:0;font-size:46px;line-height:1;font-weight:700;font-stretch:112%;color:var(--gold)}.job dt{font-size:15px;line-height:1.35;color:var(--soft);margin-top:4px}
+@media(max-width:980px){.job{grid-template-columns:200px minmax(0,1fr);grid-template-rows:auto 1fr}.job canvas{height:170px}.job>div{grid-column:2;grid-row:1/3}}
+@media(min-width:641px) and (min-height:680px) and (prefers-reduced-motion:no-preference){.job{position:sticky;top:84px;margin-bottom:70px;box-shadow:0 -14px 40px #00000099}.job:nth-of-type(2){top:100px}.job:nth-of-type(3){top:116px;margin-bottom:0}}
+@media(max-width:640px){.job>div{grid-column:auto;grid-row:auto}.job{grid-template-columns:minmax(0,1fr)}.job dl{flex-direction:row;gap:28px}.job dl div{flex:1}}
+</style>
+<section class="band" id="experience"><div class="in">
+  <h2>Internships</h2>
+  <span class="anc" id="e-link"></span><article class="job"><canvas data-v="lk" role="img" aria-label="Illustration: data tables feed a pipeline that fills a report"></canvas>
+    <div><time>Jul to Aug 2026</time><h3>Data Engineer Intern<span>Link Development</span></h3><p>How raw business data becomes reports people can trust, from the first design to the dashboard.</p><ul><li>Designed data models for enterprise systems at three levels: conceptual, logical and physical.</li><li>Built ETL pipelines, which collect, clean and load data.</li><li>Connected Power BI to AI through MCP servers, so performance reports could be partly automated.</li><li>Planned for edge cases during design, to catch problems before launch.</li></ul><p class="small soft">SQL, Python, Power BI, MCP, ERDs</p></div>
+    <dl><div><dt>levels of data model</dt><dd>3</dd></div><div><dt>months</dt><dd>2</dd></div></dl></article>
+  <span class="anc" id="e-it"></span><article class="job"><canvas data-v="it" role="img" aria-label="Illustration: blinking servers exchange data over a network"></canvas>
+    <div><time>Aug 2025</time><h3>IT Infrastructure and Networks Intern<span>Al Futtaim Group</span></h3><p>The systems a large company runs on every day, and how its IT team keeps them working.</p><ul><li>Supported daily operations across networks, servers and data centers.</li><li>Helped IT teams configure systems and apply security basics.</li></ul><p class="small soft">Networking, servers, system configuration</p></div>
+    <dl><div><dt>areas: networks, servers, data centers</dt><dd>3</dd></div><div><dt>month</dt><dd>1</dd></div></dl></article>
+  <span class="anc" id="e-bank"></span><article class="job"><canvas data-v="bk" role="img" aria-label="Illustration: a credit dashboard with a dial, bars and a trend line"></canvas>
+    <div><time>Jul 2025</time><h3>Credit Analyst Intern<span>Al Arab Bank</span></h3><p>How a bank measures the risk in its lending and reports it to the regulator.</p><ul><li>Built Power BI dashboards that track credit exposure and trends for Central Bank reporting.</li><li>Analyzed credit risk data in Excel and Power BI.</li><li>Rotated across departments to learn core banking systems and how data moves between them.</li></ul><p class="small soft">Power BI, Excel, credit risk</p></div>
+    <dl><div><dt>report types: regulatory and internal risk</dt><dd>2</dd></div><div><dt>month</dt><dd>1</dd></div></dl></article>
+</div></section>
+
+<section class="band thesis" id="work"><div class="wave"><canvas id="wave" role="img" aria-label="Animated illustration: a voice waveform turns into market price candles"></canvas><span class="cap l">The Fed Chair speaks</span><span class="cap r">The market moves</span></div><div class="in two">
+  <div>
+    <h2>When the Fed Speaks</h2>
+    <p>My bachelor thesis asks what moves markets when the Fed Chair answers reporters: the words, or the tone of voice?</p>
+    <p><strong>It is the words.</strong> More hawkish answers (pointing to higher rates) went with slightly lower S&amp;P 500 futures. Tone of voice showed no measurable effect.</p>
+    <p class="soft">I built the full pipeline in Python: Whisper for transcripts, a speaker filter to keep only the Chair, large language models for the words, wav2vec 2.0 for the voice, and regression against one-minute prices.</p>
+    <dl class="nums"><div><dt>press conferences, 2011 to 2026</dt><dd>93</dd></div><div><dt>sentences scored</dt><dd>25,525</dd></div><div><dt>answers tested against prices</dt><dd>2,125</dd></div></dl>
+    <p class="small soft" style="margin-top:24px">The effect is small: 0.69 basis points per standard deviation, p = 0.021, or 0.126 when corrected across all six tests. It is an association, not proof of cause. Thesis defense: January 2027.</p>
+    <!-- swap this link for the journal page once the paper is published -->
+    <a class="btn main" style="margin-top:26px" href="https://drive.google.com/file/d/130614jKdnYBu4hz5FkHy4zBDguyJeaNW/view?usp=sharing"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7"/></svg>Read full research paper</a>
+  </div>
+  <div class="demo" id="demo">
+    <h3>Try it: why context matters</h3>
+    <div class="seg" role="group" aria-label="What the model reads"><button id="alone" aria-pressed="true">Sentence alone</button><button id="ctx" aria-pressed="false">With the question</button></div>
+    <p class="ask soft">A reporter asks if the Fed now gives more weight to the delayed effects of its rate rises.</p>
+    <p class="say">“It is very premature to be thinking about pausing.”</p>
+    <p class="small soft" style="margin-top:8px">Fed Chair Powell, 2 November 2022</p>
+    <div class="scale"><div class="pin"><b id="score">−0.02</b></div></div>
+    <div class="ends"><span>Dovish −1</span><span>Hawkish +1</span></div>
+    <p class="read" id="read" aria-live="polite">A model that reads only this sentence calls it neutral. It contains no typical hawkish words.</p>
+    <p class="small soft">One real example from the thesis. The two scores come from different models: RoBERTa-large and Gemma 4 31B.</p>
+  </div>
+</div>
+<style>
+.fig{margin:clamp(44px,6vw,80px) auto 0}.fig h3{font-size:clamp(24px,3vw,34px)}.fig h3+p{margin-top:8px}
+.plot{position:relative;margin-top:22px}.plot svg{display:block;width:100%;height:470px;touch-action:pan-y;overflow:visible}.plot text{font:500 14px Archivo,Arial,sans-serif;fill:var(--soft)}
+.note{position:absolute;pointer-events:none;transition:opacity .5s,translate .5s}.note b{display:block;color:#ff8a7a;font-size:15px}.note q{display:block;font-size:clamp(17px,2vw,24px);font-weight:700;line-height:1.22;margin:4px 0 6px}.note span{font-size:15px;line-height:1.4;display:block}
+.tip{position:absolute;top:0;pointer-events:none;background:var(--ink);color:#111;border-radius:6px;padding:6px 10px;font-size:14px;font-weight:600;line-height:1.3;white-space:nowrap;opacity:0;font-variant-numeric:tabular-nums}
+.fig figcaption{margin-top:14px}
+@media(max-width:600px){.plot svg{height:530px}.note span,.note b{font-size:14px}.note b i{display:none}.note q{font-size:16px}}
+</style>
+<figure class="in fig" id="fig"><h3>What happened when Powell said it</h3><p class="soft">S&amp;P 500 futures on 2 November 2022, % change since Powell started speaking. New York time.</p>
+  <div class="plot"><svg id="plot" role="img" aria-label="Line chart of S&amp;P 500 futures from 14:00 to 16:00. At 14:49 Powell says it is very premature to be thinking about pausing. Futures fall 0.37% in the next minute and 0.9% in two minutes, and are 3.4% below the start of his speech by 16:00."></svg>
+    <div class="note" id="note"><b>14:49<i style="font-style:normal">, answering a reporter</i></b><q>It is very premature to be thinking about pausing.</q><span>Stocks fell 0.37% in the next minute and 0.9% in two.</span></div><div class="tip" id="tip"></div></div>
+  <figcaption class="small soft">Shaded bands are Powell’s answers. Redrawn from Figure 7 of my thesis. It shows one day as an example, and one sentence cannot explain the whole fall. Data: CME futures from Databento.</figcaption></figure>
+</section>
+
+<style>
+.proj{background:var(--deep)}.proj h2{margin-bottom:36px}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(36px,4vw,56px) clamp(20px,3vw,40px)}
+@media(max-width:640px){.cards{grid-template-columns:minmax(0,1fr)}}
+.cards article{display:flex;flex-direction:column}
+.cards canvas{height:clamp(190px,24vw,270px);background:var(--bg);border-radius:10px;margin-bottom:20px}
+.cards p{margin-top:10px}.cards .small{margin-top:10px}.cards a{display:inline-block;margin-top:auto;padding-top:12px;min-height:44px;font-weight:600;color:var(--gold);text-underline-offset:4px;align-self:flex-start}
+.cards a:hover{color:var(--ink)}
+.rail.on{margin:0 calc(-1*max(5vw,16px))}.rail.on .hold{position:sticky;top:61px;height:calc(100svh - 61px);overflow:hidden;display:flex;flex-direction:column;justify-content:center;gap:clamp(14px,3vh,34px);perspective:1500px}
+.rail.on h2{margin:0;padding:0 max(5vw,16px);font-size:clamp(40px,7vw,92px);font-stretch:125%;font-weight:800;letter-spacing:-.03em}
+.rail.on .cards{display:flex;gap:clamp(16px,3vw,44px);padding:0 max(5vw,16px);width:max-content;transform-style:preserve-3d}
+.rail.on article{width:min(84vw,1100px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:center;gap:clamp(20px,3vw,44px);background:var(--lift);border-radius:18px;padding:clamp(16px,2.4vw,34px)}
+.rail.on article canvas{height:min(58vh,480px);margin:0}.rail.on h3{font-size:clamp(23px,2.5vw,32px)}
+@media(max-width:860px){.rail.on article{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:14px}.rail.on article canvas{height:min(21vh,230px);flex:none}}
+@media(max-width:600px){.rail.on .hold{gap:10px}.rail.on h2{font-size:34px}.rail.on article{width:88vw;padding:14px;gap:12px}.rail.on article canvas{height:15vh}.rail.on .txt p{font-size:15px;margin-top:7px}.rail.on .met{margin-top:11px;padding:10px 0;gap:10px}.rail.on .met dt{font-size:13px}.rail.on .ins{margin-top:10px}.rail.on article a{padding-top:8px;margin-top:0;min-height:38px}}
+.txt{display:flex;flex-direction:column;flex:1}.txt p{font-size:16px;line-height:1.45}
+.met{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:14px;margin:16px 0 0;padding:14px 0;border:solid var(--line);border-width:1px 0}.met div{display:flex;flex-direction:column-reverse;justify-content:flex-end;max-width:130px}.met dd{margin:0;font-size:clamp(23px,2.3vw,31px);font-weight:800;font-stretch:112%;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}.met dt{font-size:13.5px;line-height:1.3;color:var(--soft);margin-top:5px}
+.txt .ins{margin-top:14px}.ins b{display:block;color:#ff8a7a;font-size:14px}
+#more{margin-top:48px}#more summary{list-style:none}#more summary::-webkit-details-marker{display:none}#more .c,#more[open] .o{display:none}#more[open] .c{display:inline}
+.list{margin-top:36px;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}.list article{border-top:1px solid var(--line);padding:24px 0 20px}
+@media(max-width:900px){.list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.list{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band proj" id="projects"><div class="in">
+  <div class="rail" id="rail"><div class="hold"><h2>Projects</h2>
+  <div class="cards" id="track">
+    <article id="p-dw"><canvas data-v="dw" role="img" aria-label="Illustration: scattered data points pass through three layers and come out in neat rows"></canvas>
+      <div class="txt"><h3>Retail data warehouse</h3><p>I built an <b>ETL pipeline</b> in <b>SQL Server</b> that moves 22 source tables through a three-layer data warehouse: Bronze stores the raw data, Silver cleans it, and Gold models it as a <b>star schema</b>. <b>Power BI</b> reads from Gold, with a dashboard tailored to each persona: executive, sales, marketing and operations.</p>
+      <dl class="met"><div><dt>simulated revenue tracked</dt><dd>$5.95M</dd></div><div><dt>tables modeled</dt><dd>22</dd></div><div><dt>persona dashboards</dt><dd>4</dd></div></dl>
+      <p class="ins"><b>Business insight</b>Online brings in 52% of revenue, and sales peak in July.</p>
+      <a href="https://github.com/OmarKhaled06/Retail-Data-Warehouse-Medallion-Architecture-Bronze-Silver-Gold-ETL">View warehouse on GitHub</a></div></article>
+    <article id="p-seg"><canvas data-v="seg" role="img" aria-label="Illustration: points gather into four customer groups"></canvas>
+      <div class="txt"><h3>Credit card customer clustering</h3><p>I built a <b>full machine learning pipeline</b> with <b>unsupervised learning</b>, from cleaning the data and picking five behavior features to training three models: <b>K-Means</b>, <b>hierarchical clustering</b> and a <b>Gaussian mixture</b>. The Gaussian mixture won by a narrow margin. I turned its clusters into four customer tiers, from Platinum to Bronze.</p>
+      <dl class="met"><div><dt>customers</dt><dd>8,950</dd></div><div><dt>silhouette score</dt><dd>0.45</dd></div><div><dt>top driver: how often they buy</dt><dd>36%</dd></div></dl>
+      <p class="ins"><b>Business insight</b>Habit matters more than spend. Gold customers repay reliably, so raising their limits is the best upsell.</p>
+      <a href="https://github.com/OmarKhaled06/Credit-cards-customers-segmentation">View clustering on GitHub</a></div></article>
+    <article id="p-st"><canvas data-v="st" role="img" aria-label="Illustration: a grid of 200 dots with 12 highlighted, showing that 6 percent of startups closed"></canvas>
+      <div class="txt"><h3>Startup failure prediction</h3><p>I built a <b>full machine learning pipeline</b>, from cleaning the data and engineering features to balancing the classes with <b>SMOTE</b>. I trained three <b>supervised</b> models: <b>decision tree</b>, <b>random forest</b> and <b>XGBoost</b>. XGBoost won on accuracy, while the decision tree caught the most closures.</p>
+      <dl class="met"><div><dt>accuracy, XGBoost</dt><dd>84.6%</dd></div><div><dt>closures caught, decision tree</dt><dd>59%</dd></div><div><dt>startups</dt><dd>49K+</dd></div></dl>
+      <p class="ins"><b>Business insight</b>The market a startup is in is the top driver. Only 6% closed, so accuracy alone misleads.</p>
+      <a href="https://github.com/OmarKhaled06/predicting-startups-success-or-failure-using-machine-learning">View prediction on GitHub</a></div></article>
+    <article id="p-cb"><canvas data-v="cb" role="img" aria-label="Illustration: bike trips moving between stations in a network"></canvas>
+      <div class="txt"><h3>Citi Bike big data analytics</h3><p>I used <b>PySpark</b> to clean the trips and engineer features such as speed, distance and time of day. <b>Spark SQL</b> queries then compared subscribers with casual riders and weekdays with weekends, and found the peak hours and busiest stations.</p>
+      <dl class="met"><div><dt>trips processed</dt><dd>1.3M</dd></div><div><dt>made by subscribers</dt><dd>86%</dd></div><div><dt>longer rides on weekends</dt><dd>+30%</dd></div></dl>
+      <p class="ins"><b>Business insight</b>Demand peaks at 8 AM and 5 PM, so bikes should be rebalanced before rush hour.</p>
+      <a href="https://github.com/OmarKhaled06/Big-Data-Citi-Bike-Project">View Citi Bike on GitHub</a></div></article>
+  </div></div></div>
+  <details id="more"><summary class="btn"><span class="o">See 6 more projects</span><span class="c">Show fewer projects</span></summary><div class="cards list"><article id="m-cc"><h3>CampusCare</h3><p>A mobile app for reporting and fixing facility problems on campus, with four user roles. I led a team of six.</p><p class="small soft">React Native, Node.js, TypeScript, PostgreSQL</p><a href="https://github.com/OmarKhaled06/SE-Project">View CampusCare on GitHub</a></article><article id="m-aws"><h3>Web app that scales itself on AWS</h3><p>A secure website that grows from 1 to 3 servers when traffic rises. Load tests showed about 3 times the throughput.</p><p class="small soft">AWS EC2, RDS, S3, VPC, Auto Scaling</p><a href="https://github.com/OmarKhaled06/Cloud-computing-Scalable-Multi-Tier-Web-Application-on-AWS">View project on GitHub</a></article><article id="m-hr"><h3>HR database and dashboards</h3><p>A team-built HR system with 18 tables and 17 stored procedures, plus Power BI dashboards for training and performance.</p><p class="small soft">MySQL, Power BI</p><a href="https://github.com/OmarKhaled06/-HRM-Database-Analytics-System">View project on GitHub</a></article><article id="m-as"><h3>Auto Sadad</h3><p>A team-built app that puts bills, loans and installments in one place, sends reminders and simulates automatic payments.</p><p class="small soft">MongoDB, Express, Node.js</p><a href="https://github.com/OmarKhaled06/Autosadad-Full-Stack-MERN-Application">View Auto Sadad on GitHub</a></article><article id="m-sx"><h3>Will the rocket land?</h3><p>My IBM capstone. Predicts whether a SpaceX Falcon 9 first stage will land, using logistic regression, SVM, KNN and a decision tree. The decision tree won, with 17 of 18 test launches right.</p><p class="small soft">Python, SQL, Folium, Plotly Dash</p><a href="https://github.com/OmarKhaled06/IBM-applied-data-science-capstone-project">View project on GitHub</a></article><article id="m-sk"><h3>Stock data collector</h3><p>Collects stock data from the web and an API, then cleans and charts it.</p><p class="small soft">Python, BeautifulSoup, yfinance, pandas</p><a href="https://github.com/OmarKhaled06/Python-Stock-Data-Project">View project on GitHub</a></article></div></details>
+</div></section>
+
+<style>
+#certs,#work,#skills{overflow:clip;transform-origin:50% 0}#certs h2+p{margin:14px 0 34px}
+.cg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}@media(max-width:900px){.cg{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:600px){.cg{grid-template-columns:minmax(0,1fr)}}
+.cg article{display:flex;flex-direction:column;background:var(--lift);border-radius:10px;padding:26px;transition:transform .3s,background .3s}.cg article:hover{transform:translateY(-5px);background:var(--line)}
+.cg b{font-size:44px;font-stretch:125%;font-weight:800;letter-spacing:-.03em;line-height:1;color:var(--gold)}.cg h3{margin:16px 0 10px;font-size:20px}.cg p{font-size:16px;color:var(--soft);margin-bottom:18px}
+.cg div{margin-top:auto;display:flex;flex-direction:column;align-items:flex-start;font-size:15px}.cg a{font-weight:600;line-height:44px;text-underline-offset:4px}.cg time{font-weight:600}
+.cg article:first-child{background:var(--coral);color:#260703}.cg article:first-child b,.cg article:first-child p{color:#260703}.cg article:first-child:hover{background:#ff7664}
+.sub{margin:0 0 24px;font-size:30px}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr) minmax(0,1.5fr);gap:6px 32px;padding:24px 0;border-top:1px solid var(--line)}
+.row time{color:var(--gold);font-weight:600;font-size:16px}.row h3 span{display:block;font-weight:500;font-stretch:100%;font-size:17px;color:var(--soft);margin-top:4px}
+@media(max-width:800px){.row{grid-template-columns:minmax(0,1fr)}}
+#education{background:var(--deep)}
+.line{position:relative;padding-left:34px}.line::before,.line::after{content:"";position:absolute;left:5px;top:36px;bottom:20px;width:3px;background:var(--line)}.line::after{background:var(--coral);transform-origin:top;transform:scaleY(var(--read,1))}
+.line .row{position:relative}.line .row::before{content:"";position:absolute;z-index:1;left:-35px;top:29px;width:16px;height:16px;border-radius:50%;background:var(--deep);border:3px solid var(--line);transition:background .4s,border-color .4s}.line .row.lit::before{background:var(--coral);border-color:var(--coral)}
+</style>
+<section class="band" id="certs"><div class="in">
+  <h2>Certificates</h2><p class="soft">Six programs in data science, AI and cloud. Five have a credential you can check online.</p>
+  <div class="cg"><article><b>IBM</b><h3>Data Science Professional Certificate</h3><p>Python, SQL, data analysis, visualization and machine learning, ending in a capstone project.</p><div><time>January 2026</time><a href="https://www.coursera.org/account/accomplishments/specialization/XLKYD18A5P40">View IBM Data Science credential</a></div></article><article><b>Google</b><h3>AI Essentials</h3><p>Using generative AI well at work: clear prompts, good judgment and responsible use.</p><div><time>July 2026</time><a href="https://www.coursera.org/account/accomplishments/specialization/5IA993GPTS5Y">View Google AI credential</a></div></article><article><b>AWS</b><h3>Academy Cloud Foundations</h3><p>Core cloud services, security, architecture and pricing.</p><div><time>July 2025</time><a href="https://www.credly.com/badges/86c9dec1-b299-4850-8ca1-84ce3094c0bf/public_url">View AWS credential</a></div></article><article><b>SAP</b><h3>Business Data Cloud</h3><p>SAP’s platform for bringing business data together for analytics and AI.</p><div><time>November 2025</time></div></article><article><b>IBM</b><h3>Data Analysis and Visualization Foundations</h3><p>Excel analysis, charts and interactive dashboards with Cognos.</p><div><time>July 2025</time><a href="https://www.coursera.org/account/accomplishments/specialization/T92L4UB73WUK">View IBM Data Analysis credential</a></div></article><article><b>Google</b><h3>Prompting Essentials</h3><p>Writing structured prompts that get reliable results from AI tools.</p><div><time>July 2026</time><a href="https://www.coursera.org/account/accomplishments/specialization/L07NJAW5WKIZ">View Google Prompting credential</a></div></article></div>
+</div></section>
+<section class="band" id="education"><div class="in">
+  <h2 class="sub">Education and activities</h2>
+  <div class="line">
+  <div class="row"><time>2023 to June 2027</time><h3>BSc Business Informatics<span>German International University</span></h3><p>DAAD Merit Scholarship. Courses include statistics, big data, AI, FinTech, econometrics, and data structures and algorithms.</p></div>
+  <div class="row"><time>In progress</time><h3>McKinsey Forward<span>McKinsey &amp; Company</span></h3><p>Learning program for early-career professionals.</p></div>
+  <div class="row" id="finyology"><time>2025 to 2026</time><h3>FinYology: FinTech for Youth<span>Central Bank of Egypt and Egyptian Banking Institute</span></h3><p>Designed a FinTech solution for financial inclusion in Egypt, in a team competing against leading Egyptian universities.</p></div>
+  <div class="row" id="hackathon"><time>Nov 2026</time><h3>Data Science for Financial Analysis Hackathon<span>German International University</span></h3><p>Winning team. Picked a three-stock portfolio from 383 S&amp;P 500 stocks in Python.</p></div>
+  </div>
+</div></section>
+
+<style>
+.skills{background:var(--lift)}.skills h2+p{margin:14px 0 28px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips button{min-height:46px;padding:0 18px;border-radius:23px;border:1.5px solid #eaf4f14d;background:none;color:var(--ink);font:600 16px/1 Archivo,Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chips button:hover{border-color:var(--gold)}.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b1d00}
+.used{background:var(--deep);border-radius:10px;padding:clamp(20px,3vw,32px);min-height:250px}
+.used ul{list-style:none;margin:12px 0 0;padding:0}.used a{display:block;text-decoration:none;padding:13px 0;border-top:1px solid var(--line)}.used a:hover{color:var(--gold)}.used span{display:block;font-size:15px;color:var(--soft);line-height:1.4}
+</style>
+<section class="band skills" id="skills"><div class="in">
+  <h2>Skills, with proof</h2><p class="soft">Pick a skill to see where I used it.</p>
+  <div class="two"><div><div class="chips" id="chips"></div>
+    <p class="soft" style="margin-top:26px">Also in my toolkit: R, Java, NoSQL, Tableau, IBM Cognos and SAP S/4HANA.</p><p class="soft" style="margin-top:8px">Languages: Arabic (native) and English (fluent).</p></div>
+    <div class="used" id="used" aria-live="polite"></div></div>
+</div></section>
+</main>
+
+<style>
+.contact{position:relative;overflow:hidden;background:var(--bg);padding-bottom:150px}
+.contact .mail{display:block;font-size:clamp(21px,4.6vw,50px);font-weight:700;font-stretch:112%;line-height:1.15;margin:22px 0 28px;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:.16em;overflow-wrap:anywhere}
+.contact canvas{position:absolute;left:0;bottom:0;height:130px}
+footer{background:var(--deep);padding:22px max(5vw,16px);font-size:15px;color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:center}footer a{line-height:44px}
+</style>
+<section class="band contact" id="contact"><div class="in">
+  <h2>Let’s talk</h2><p class="soft" style="margin-top:14px">Email is the best way to reach me.</p>
+  <a class="mail" href="mailto:omar.k1312006@gmail.com">omar.k1312006@gmail.com</a>
+  <div class="acts"><button class="btn main" id="copy">Copy email</button><a class="btn" href="https://drive.google.com/file/d/1tJpPa2XropqmDy2kpjBbJCgRXZJMqG0M/view?usp=sharing"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M6 2h8l5 5v15H6zM14 2v5h5M9 12h7M9 16h7"/></svg>View my CV</a><a class="btn" href="https://www.linkedin.com/in/omar-khaled-13j2006"><svg width="22" height="22" aria-hidden="true"><use href="#li"/></svg>LinkedIn</a><a class="btn" href="https://github.com/OmarKhaled06"><svg width="22" height="22" aria-hidden="true"><use href="#gh"/></svg>GitHub</a></div>
+</div><canvas id="foot" aria-hidden="true"></canvas></section>
+<footer><div class="in"><span>Omar Khaled, 2027</span><a href="#top">Back to top</a></div></footer>
+
+<script>
+{
+if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)}; // older iPhones
+const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const C={gold:[243,196,106],coral:[255,100,80],ice:[143,214,210],teal:[63,128,134]};
+const clamp=v=>Math.min(1,Math.max(0,v)), rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`, mix=(a,b,t)=>a+(b-a)*t, mixc=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
+const smooth=(a,b,x)=>{x=Math.min(1,Math.max(0,(x-a)/(b-a)));return x*x*(3-2*x)};
+const hash=n=>{const s=Math.sin(n*127.1+11.7)*43758.5453;return s-Math.floor(s)};
+
+// Each bar keeps its identity as it travels right: voice first, market candle after.
+const voice=k=>(.25+.75*Math.abs(Math.sin(k*.11)*Math.sin(k*.043+1)))*(.35+.65*hash(k));
+const price=k=>Math.sin(k*.09)*.45+Math.sin(k*.037+2)*.5+Math.sin(k*.31)*.13+(hash(k+500)-.5)*.16;
+const flow=(g,w,h,t,m,low)=>{
+  const gap=w<600?10:14, bw=gap*.56, n=Math.ceil(w/gap)+2, off=t*2.1, base=Math.floor(off), fr=off-base, mid=h*(low?.6:.47);
+  for(let i=-1;i<n;i++){
+    const x=(i+fr)*gap, k=base-i+4000, u=x/w, s=smooth(.34,.66,u);
+    const near=m.on?Math.exp(-(((x-m.x)/90)**2)):0;
+    const vh=voice(k)*h*(low?.55:.62)*(1+near*.5)*(still?1:.86+.14*Math.sin(t*5+k));
+    const o=price(k+1), c=price(k), up=c>o, amp=h*.3*(1+near*.25);
+    const y=mix(mid,mid-(o+c)/2*amp,s), bh=Math.max(bw,mix(vh,Math.abs(o-c)*amp+6,s));
+    const col=mixc(C.gold,up?C.ice:C.coral,s);
+    if(s>.05){g.fillStyle=rgb(col,s);const wick=(10+hash(k+90)*h*.09)*s;g.fillRect(x+bw/2-1,y-bh/2-wick,2,bh+wick*2)}
+    g.fillStyle=rgb(col);g.beginPath();g.roundRect(x,y-bh/2,bw,bh,mix(bw/2,1.5,s));g.fill();
+  }
+};
+const pts=[...Array(150)].map((_,i)=>({a:hash(i)*6.28,r:Math.sqrt(hash(i+300)),p:hash(i+600),q:i%4}));
+// Hero: one cloud of points in 3D. Scrolling turns it from a globe into four shapes, one per part of the overview.
+const tone={bg:[0,0,0],line:'#2d2923',lift:'#0e0d0b'};
+const N=innerWidth<700?900:1700, H={y:0,g:0}, TAU=Math.PI*2, trend=u=>.1+.62*u+.1*Math.sin(u*9+.6);
+const make=f=>[...Array(N)].map((_,i)=>f(i));
+const ringNodes=[[5,.72],[8,.86],[8,.86],[3,.4]].flatMap(([n,r],l)=>[...Array(n)].map((_,i)=>({l,x:-1.45+l*.967,y:Math.sin(i/n*TAU+l)*r,z:Math.cos(i/n*TAU+l)*r})));
+const foot=N>1000?[[-1,-1],[0,-1],[1,-1],[-1,0],[1,0],[-1,1],[0,1],[1,1]]:[[-1,-1],[1,-1],[-1,1],[1,1]];
+const city=[];for(let a=0;a<6;a++)for(let b=0;b<3;b++){const n=3+Math.round(a*1.7+hash(a*5+b)*4);for(let y=0;y<n;y++)foot.forEach(([p,q])=>city.push([-1.3+a*.52+p*(N>1000?.11:.07),-.85+y*.125,-.6+b*.6+q*(N>1000?.11:.07),y===n-1?C.coral:mixc(C.teal,C.ice,y/14)]))}
+const nx=Math.round(Math.sqrt(N*1.8)),nz=Math.floor(N/nx);
+const shapes=[
+  make(i=>{if(i%8===0){const a=i/N*TAU;return[Math.cos(a)*1.42,Math.sin(a)*.34,Math.sin(a)*1.38,C.coral,5]}const y=1-2*(i+.5)/N,r=Math.sqrt(1-y*y),a=i*2.39996;return[Math.cos(a)*r,y,Math.sin(a)*r,hash(i)>.82?C.gold:hash(i)>.5?C.ice:C.teal,6]}),
+  make(i=>{const k=i%3,j=i/3|0,M=N/3,c=[C.coral,C.ice,C.gold][k],y0=-.76+k*.76;if(j<M*.36){const r=Math.sqrt(j/(M*.36)),a=j*2.39996;return[Math.cos(a)*r,y0+.24,Math.sin(a)*r,c,6]}const q=j-Math.ceil(M*.36),row=q%5,a=(q/5|0)/(M*.64/5)*TAU;return[Math.cos(a),y0-.24+row*.12,Math.sin(a),mixc(c,C.teal,.35),6]}),
+  make(i=>{const n=ringNodes[i%ringNodes.length],a=hash(i)*TAU,u=hash(i+9)*2-1,r=.13*Math.cbrt(hash(i+50)),q=Math.sqrt(1-u*u);return[n.x+Math.cos(a)*q*r,n.y+u*r,n.z+Math.sin(a)*q*r,[C.ice,C.gold,C.coral,C.gold][n.l],6]}),
+  make(i=>{const c=city[i%city.length];return[...c,N>1000?25:31]}),
+  make(i=>{const a=i%nx,b=Math.min(nz-1,i/nx|0),u=a/(nx-1),v=b/(nz-1),y=trend(u)*1.9-.95+Math.sin(v*5+u*6)*.13*(1-v);return[-1.5+3*u,y,-.9+1.8*v,b===nz-1?C.coral:mixc(C.teal,C.gold,clamp(trend(u)*1.25)),b===nz-1?10:5.5]})];
+const angle=[t=>(t*.16)%TAU,t=>(t*.3)%TAU,t=>.5+Math.sin(t*.35)*.35,t=>-.55+Math.sin(t*.3)*.3,t=>-.35+Math.sin(t*.3)*.25], tilt=[.32,.42,.16,.46,.3];
+const delay=make(i=>hash(i+33)*.2), fling=make(i=>.5+hash(i+77)*2.2), deep=new Float32Array(N), order=make(i=>i);
+const draw={
+  hero(g,w,h,t,m){
+    const G=H.g,k=Math.min(3,G|0),f=G-k,A=shapes[k],B=shapes[k+1],small=w<860&&h>440,intro=1-smooth(0,.7,G),all=smooth(.3,.75,f);
+    const puff=1+.16*Math.sin(all*Math.PI); let cx,cy,R;
+    if(small){ // stacked layout: centre the shape in the space the text leaves free
+      const top=mix(S0.free[k],S0.free[k+1],all),room=Math.max(70,S0.low-top);cx=w*.5;cy=top+room*.53;R=Math.min(w*mix(.28,.33,intro),room*mix(.34,.42,intro))*puff}
+    else{const flat=h<440;cx=w*mix(flat?.76:.69,.75,intro);cy=h*mix(flat?.53:.6,flat?.52:.47,intro);R=mix(Math.min(w*(flat?.15:.19),h*.29),Math.min(w*(flat?.2:.25),h*(flat?.34:.37)),intro)*puff}
+    const sweep=(f-all)*.9, ry=mix(angle[k](t),angle[k+1](t),all)+sweep+(m.on?(m.x/w-.5)*.5:0), rx=mix(tilt[k],tilt[k+1],all)+(m.on?(m.y/h-.5)*.25:0);
+    const cA=Math.cos(ry),sA=Math.sin(ry),cB=Math.cos(rx),sB=Math.sin(rx);
+    const see=(x,y,z)=>{const X=x*cA+z*sA,Z=z*cA-x*sA,Y=y*cB-Z*sB,D=Z*cB+y*sB,p=5/Math.max(.3,5-D);return[cx+X*R*p,cy-Y*R*p,p,D]};
+    const net=Math.max(0,k===1?smooth(.8,1,f):k===2?1-smooth(.12,.32,f):0);
+    if(net){g.lineWidth=1.3;const P=ringNodes.map(n=>see(n.x,n.y,n.z));ringNodes.forEach((a,i)=>ringNodes.forEach((b,j)=>{if(b.l!==a.l+1)return;const q=P[i],r=P[j];g.strokeStyle=rgb(C.ice,.2*net);g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(r[0],r[1]);g.stroke();
+      if(hash(i*31+j)>.62){const u=(t*.5+hash(i+j*7))%1;g.fillStyle=rgb(C.gold,net);g.fillRect(mix(q[0],r[0],u)-3,mix(q[1],r[1],u)-3,6,6)}}))}
+    const unit=Math.max(.55,R/260);
+    order.sort((a,b)=>deep[a]-deep[b]); // far points first, so near ones cover them
+    for(const i of order){
+      const a=A[i],b=B[i],e=smooth(.25+delay[i],.62+delay[i],f),burst=1+Math.sin(e*Math.PI)*fling[i];
+      const q=see(mix(a[0],b[0],e)*burst,mix(a[1],b[1],e)*burst,mix(a[2],b[2],e)*burst);deep[i]=q[3];if(q[3]>4.6)continue;
+      let x=q[0],y=q[1];const z=mix(a[4],b[4],e)*unit*q[2],lit=clamp(.6+q[3]*.42)*.9+.1;
+      if(m.on){const dx=x-m.x,dy=y-m.y,d=Math.hypot(dx,dy)||1;if(d<90){x+=dx/d*(90-d)*.5;y+=dy/d*(90-d)*.5}}
+      const c=e?mixc(a[3],b[3],e):a[3];g.fillStyle=`rgb(${mix(tone.bg[0],c[0],lit)|0},${mix(tone.bg[1],c[1],lit)|0},${mix(tone.bg[2],c[2],lit)|0})`;g.fillRect(x-z/2,y-z/2,z,z)}
+  },
+  wave:(g,w,h,t,m)=>flow(g,w,h,t+(H.y||0)*.012,m),
+  foot(g,w,h,t,m){const q=18;for(let x=q/2;x<w;x+=q)for(let r=0;r<7;r++){const y=h-10-r*q,top=(Math.sin(x*.008+t*.6)+Math.sin(x*.019-t*.4))*1.4+3.6+(m.on?2*Math.exp(-(((x-m.x)/80)**2)):0);if(r<top){g.fillStyle=rgb(r+1>=top?C.coral:mixc(C.teal,C.ice,r/7),.9);g.fillRect(x-4,y-4,8,8)}}},
+  lk(g,w,h,t){ // tables, pipeline, report
+    const q=Math.min(13,w/28),y0=h/2;
+    [-1,1].forEach((d,k)=>{for(let r=0;r<5;r++)for(let c=0;c<4;c++){g.fillStyle=rgb(r?C.ice:C.gold,r?.35+.5*((Math.sin(t*2-r-c+k*2)+1)/2):1);g.fillRect(w*.07+c*q,y0+d*h*.22-q*2.5+r*q,q*.74,q*.74)}});
+    for(let i=0;i<26;i++){const u=(i/26+t*.16)%1,d=i%2?1:-1,x=mix(w*.07+q*4.6,w*.66,u),y=y0+d*h*.22*(1-smooth(0,.55,u));g.fillStyle=rgb(mixc(C.ice,C.coral,u));g.fillRect(x-3,y-3,6,6)}
+    for(let b=0;b<5;b++){const bh=h*(.2+.09*b+.05*Math.sin(t*1.3+b));g.fillStyle=rgb(b===4?C.coral:C.teal);g.fillRect(w*.7+b*w*.048,h*.76-bh,w*.034,bh)}
+  },
+  it(g,w,h,t){
+    const X=[.18,.5,.82],rw=Math.min(w*.2,90),rh=h*.62;
+    g.lineWidth=2;[0,1].forEach(k=>{const a=X[k]*w+rw/2,b=X[k+1]*w-rw/2;[.3,.5,.7].forEach((v,j)=>{const y=h*v;g.strokeStyle=tone.line;g.beginPath();g.moveTo(a,y);g.lineTo(b,y);g.stroke();let u=(t*(.35+j*.12)+k*.4)%1;if(j%2)u=1-u;g.fillStyle=rgb(j%2?C.gold:C.coral);g.fillRect(mix(a,b,u)-4,y-4,8,8)})});
+    X.forEach((x,k)=>{g.fillStyle=tone.lift;g.beginPath();g.roundRect(x*w-rw/2,(h-rh)/2,rw,rh,6);g.fill();for(let r=0;r<6;r++){const y=(h-rh)/2+rh*(r+.5)/6;g.fillStyle=tone.line;g.fillRect(x*w-rw*.38,y-5,rw*.44,10);for(let d=0;d<2;d++){const on=hash(Math.floor(t*2.5+r*.3)+r*7+d*13+k*29)>.35;g.fillStyle=rgb(d?C.gold:C.ice,on?1:.2);g.fillRect(x*w+rw*(.17+d*.14),y-3,6,6)}}});
+  },
+  bk(g,w,h,t){
+    const cx=w*.27,cy=h*.6,r=Math.min(w*.18,h*.34),v=.58+.14*Math.sin(t*.7);
+    g.lineWidth=r*.26;g.strokeStyle=tone.line;g.beginPath();g.arc(cx,cy,r,Math.PI,0);g.stroke();
+    [[0,.4,C.ice],[.4,.72,C.gold],[.72,1,C.coral]].forEach(([a,b,c])=>{if(v<=a)return;g.strokeStyle=rgb(c);g.beginPath();g.arc(cx,cy,r,Math.PI*(1+a),Math.PI*(1+Math.min(b,v)));g.stroke()});
+    const A=Math.PI*(1+v);g.strokeStyle='#eaf4f1';g.lineWidth=4;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Math.cos(A)*r*.74,cy+Math.sin(A)*r*.74);g.stroke();
+    const x0=w*.54,bw=w*.39/8;for(let i=0;i<8;i++){const bh=h*(.14+.2*hash(i+3)+.04*Math.sin(t+i));g.fillStyle=rgb(C.teal);g.fillRect(x0+i*bw,h*.8-bh,bw*.64,bh)}
+    g.strokeStyle=rgb(C.coral);g.lineWidth=3;g.beginPath();for(let i=0;i<=40;i++){const y=h*(.36-.05*Math.sin(i*.28+t)-.03*Math.sin(i*.6-t*.7));g[i?'lineTo':'moveTo'](x0+i/40*w*.39,y)}g.stroke();
+  },
+  dw(g,w,h,t){ // bronze, silver, gold
+    [['Bronze: raw',[190,120,84]],['Silver: clean',[176,200,204]],['Gold: ready',C.gold]].forEach(([n,c],i)=>{g.fillStyle=rgb(c,.13);g.fillRect(w/3*i+(i?3:0),0,w/3,h);g.fillStyle=rgb(c);g.font='600 14px Archivo,Arial,sans-serif';g.fillText(n,w/3*i+14,26)});
+    for(let i=0;i<110;i++){const u=(hash(i)+t*.035)%1,row=i%7,s=smooth(.3,.72,u),y=mix(50+hash(i+70)*(h-66),58+row*(h-78)/6,s)+(1-s)*Math.sin(t*2+i)*5;
+      if(hash(i+9)<.25&&u>.4)continue;
+      g.fillStyle=rgb(u<.5?mixc([190,120,84],[176,200,204],smooth(.28,.4,u)):mixc([176,200,204],C.gold,smooth(.62,.72,u)));const z=mix(3+hash(i+5)*6,8,s);g.fillRect(u*w-z/2,y-z/2,mix(z,z*1.9,s),z)}
+  },
+  seg(g,w,h,t,m){
+    const ce=[[.2,.34],[.43,.68],[.63,.3],[.83,.64]],co=[C.teal,C.ice,C.gold,C.coral],pull=.5+.5*Math.cos(t*.45),sp=still?0:pull**3;
+    ce.forEach((c,i)=>{g.fillStyle=rgb(co[i],.16*(1-sp));g.beginPath();g.ellipse(c[0]*w,c[1]*h,w*.13,h*.27,i%2?.4:-.3,0,7);g.fill()});
+    pts.forEach((p,i)=>{const c=ce[p.q];let x=mix(c[0]*w+Math.cos(p.a)*p.r*w*.1,hash(i+40)*w,sp),y=mix(c[1]*h+Math.sin(p.a)*p.r*h*.21,hash(i+80)*h,sp);
+      if(m.on){const dx=x-m.x,dy=y-m.y,d=Math.hypot(dx,dy)||1;if(d<60){x+=dx/d*(60-d)*.5;y+=dy/d*(60-d)*.5}}
+      g.fillStyle=rgb(mixc(co[p.q],[120,160,162],sp));g.beginPath();g.arc(x,y,4,0,7);g.fill()});
+  },
+  st(g,w,h,t){
+    const cols=20,rows=10,px=w*.07,py=h*.12,dx=(w-px*2)/(cols-1),dy=(h-py*2)/(rows-1),r=Math.min(dx,dy)*.27,bad=[17,34,52,61,88,97,109,126,143,158,175,190];
+    for(let i=0;i<200;i++){const b=bad.includes(i),x=px+i%cols*dx,y=py+(i/cols|0)*dy,pl=.5+.5*Math.sin(t*2+i);
+      if(b){g.fillStyle=rgb(C.coral,.25*(1-pl));g.beginPath();g.arc(x,y,r*(1.3+pl*1.5),0,7);g.fill()}
+      g.fillStyle=b?rgb(C.coral):rgb(C.teal,.55+.3*Math.sin(t*.8-x*.012+y*.01));g.beginPath();g.arc(x,y,b?r*1.25:r,0,7);g.fill()}
+  },
+  cb(g,w,h,t){
+    const s=[[.08,.3],[.2,.74],[.3,.2],[.4,.52],[.52,.82],[.58,.24],[.7,.56],[.8,.17],[.86,.8],[.94,.44]].map(p=>[p[0]*w,p[1]*h]),e=[[0,2],[0,3],[1,3],[1,4],[2,5],[3,5],[3,6],[4,6],[4,8],[5,7],[6,7],[6,9],[6,8],[7,9]];
+    e.forEach(([a,b],i)=>{const A=s[a],B=s[b],X=(A[0]+B[0])/2+(hash(i)-.5)*50,Y=(A[1]+B[1])/2+(hash(i+20)-.5)*60;
+      g.strokeStyle=tone.line;g.lineWidth=2;g.beginPath();g.moveTo(...A);g.quadraticCurveTo(X,Y,...B);g.stroke();
+      for(let j=0;j<4;j++){let u=(hash(i*9+j)+t*(.07+hash(i+j*3)*.07))%1;if(j%2)u=1-u;const v=1-u;g.fillStyle=rgb(j%4==3?C.gold:C.coral);g.beginPath();g.arc(v*v*A[0]+2*v*u*X+u*u*B[0],v*v*A[1]+2*v*u*Y+u*u*B[1],3.6,0,7);g.fill()}});
+    s.forEach((p,i)=>{g.fillStyle=rgb(C.ice);g.beginPath();g.arc(...p,6+2*Math.sin(t*1.6+i*2),0,7);g.fill()});
+  }
+};
+// Scroll motion. Positions come from layout (offsetTop), so moving things never disturbs the measurement.
+const all$=q=>[...document.querySelectorAll(q)], topOf=e=>{let y=0;for(;e;e=e.offsetParent)y+=e.offsetTop;return y};
+const S0={y:-1,vh:0,dirty:1,free:[0,0,0,0,0],low:600}, parts=[];
+const nav=document.querySelector('.nav'), links=all$('.nav a'), heroBox=$('top'), heroText=heroBox.querySelector('.top'), scenes=all$('.scene'), modes=all$('#modes button'), rail=$('rail'), hold=rail.firstElementChild, track=$('track'), panels=[...track.children], LAST=4.25, jobs=all$('.job'), anchors=all$('.anc'), line=document.querySelector('.line'), rows=all$('.line .row'), grid=document.querySelector('.cg');
+// from/to: how far up the screen the element's top is when its move starts and ends (1 = bottom edge)
+const move=(els,fn,from=1,to=.55)=>els.forEach((el,i)=>parts.push({el,fn,i,from,to}));
+move(all$('main h2, #contact h2'),(e,q,i,w)=>e.style.translate=`${-q*Math.max(12,w*.045)}px ${q*50}px`,1,.7);
+move([$('demo')],(e,q)=>e.style.translate=`0 ${q*130}px`,1,.35);
+move(all$('.cg article'),(e,q,i,w)=>{const g=e.parentElement,dx=g.clientWidth/2-(e.offsetLeft-g.offsetLeft)-e.offsetWidth/2,k=w>600;e.style.translate=`${k?dx*q*.95:(i%2?1:-1)*w*.3*q}px ${k?q*(i>2?-60:170):0}px`;e.style.rotate=`${(k?(i-2.5)*13:(i%2?8:-8))*q}deg`;e.style.scale=1+q*(k?.35:.06)},1,.36);
+move([$('work'),$('skills')],(e,q)=>{e.style.scale=1-q*.24;e.style.borderRadius=`${q*80}px`},1,.3); // whole sections grow to fill the screen
+move(all$('#chips button'),(e,q,i)=>e.style.translate=`${q*(30+i%4*26)}px 0`,1,.72);
+// Thesis figure: 2 November 2022, one value per minute from 13:59 to 16:00. The line draws itself as you scroll.
+const ES=[-1.18,-1.17,-0.53,-0.22,-0.23,-0.19,-0.21,-0.27,-0.09,-0.24,-0.13,-0.24,-0.33,-0.46,-0.28,-0.36,-0.29,-0.37,-0.43,-0.62,-0.5,-0.43,-0.45,-0.44,-0.34,-0.3,-0.32,-0.31,-0.27,-0.18,-0.09,0.0,-0.09,-0.34,-0.19,-0.26,-0.25,0.13,-1.01,-1.36,-1.09,-0.91,-0.96,-0.57,-0.48,-0.49,-0.75,-0.69,-0.93,-1.1,-1.05,-1.15,-1.52,-2.06,-2.03,-2.2,-2.01,-2.02,-2.01,-2.04,-1.81,-1.9,-1.73,-1.79,-1.78,-1.76,-1.82,-1.69,-1.76,-1.75,-1.34,-1.3,-1.51,-1.56,-1.56,-1.67,-1.75,-1.98,-2.09,-1.98,-2.02,-2.21,-2.36,-2.37,-2.37,-2.48,-2.52,-2.67,-2.74,-2.89,-2.99,-2.81,-3.0,-2.93,-3.02,-2.93,-2.97,-2.98,-2.9,-2.75,-2.85,-2.81,-2.91,-2.89,-2.9,-2.89,-2.85,-2.95,-3.08,-3.13,-3.09,-3.04,-3.15,-3.22,-3.34,-3.37,-3.32,-3.23,-3.27,-3.28,-3.29,-3.43], TALK=[[37.5,38.4],[38.7,41.4],[41.8,42.6],[43.2,45.0],[45.3,46.4],[46.8,50.2],[50.8,52.8],[53.4,56.8],[57.3,59.3],[59.7,60.6],[61.3,63.3],[63.9,64.5],[64.8,66.3],[67.0,68.8],[69.1,70.8],[71.1,72.7],[73.0,75.4]];
+const plot=$('plot'), note=$('note'), tip=$('tip'), fig={p:still?1:0}, SAID=49.6, SAIDY=-1.12;
+const clock=m=>`${14+Math.floor(m/60)}:${String((m+60)%60).padStart(2,'0')}`, signed=v=>(v<0?'−':v>0?'+':'')+Math.abs(v).toFixed(2)+'%';
+const reveal=p=>{fig.p=p;const c=plot.querySelector('#cut rect');if(!c)return;c.setAttribute('width',Math.max(0,fig.L+(fig.w-fig.L)*p+(p===1?20:0)));const on=p>.45;note.style.opacity=+on;note.style.translate=on?'':'24px 0';plot.querySelector('#said').style.opacity=+on;plot.querySelector('#end').style.opacity=+(p>.97)};
+const drawFig=()=>{const w=plot.clientWidth,h=plot.clientHeight;if(!w)return;const L=40,T=10,Bm=h-34,X=m=>L+(w-L-8)*(m+1)/121,Y=v=>T+(1-v)/4.75*(Bm-T);Object.assign(fig,{w,L,X,Y});
+  const path=(a,b)=>ES.slice(a,b).map((v,i)=>`${i?'L':'M'}${X(a+i-1).toFixed(1)} ${Y(v).toFixed(1)}`).join(''), small=w<600;
+  plot.innerHTML=`<defs><clipPath id="cut"><rect x="0" y="-10" height="${h+20}" width="0"/></clipPath></defs>`
+    +TALK.map(([a,b])=>`<rect x="${X(a)}" y="${T}" width="${X(b)-X(a)}" height="${Bm-T}" fill="#fff" opacity=".055"/>`).join('')
+    +[1,0,-1,-2,-3].map(v=>`<line x1="${L}" x2="${w}" y1="${Y(v)}" y2="${Y(v)}" stroke="#fff" opacity="${v?.1:.3}"/><text x="${L-10}" y="${Y(v)+5}" text-anchor="end">${v>0?'+':v<0?'−':''}${Math.abs(v)}</text>`).join('')
+    +[0,30,60,90,120].map(m=>`<text x="${X(m)}" y="${h-8}" text-anchor="${m===120?'end':m?'middle':'start'}">${clock(m)}</text>`).join('')
+    +[[0,w<330?'':small?'Statement':'Fed statement'],[30,'Powell starts']].map(([m,t])=>`<line x1="${X(m)}" x2="${X(m)}" y1="${T}" y2="${Bm}" stroke="#fff" opacity=".4"/><text x="${X(m)+7}" y="${T+14}">${t}</text>`).join('')
+    +`<g clip-path="url(#cut)" fill="none" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="${path(0,51)}L${X(SAID)} ${Y(SAIDY)}" stroke="#f3c46a"/><path d="M${X(SAID)} ${Y(SAIDY)}${path(51,122).replace('M','L')}" stroke="#ff6450"/></g>`
+    +`<g id="said" style="transition:opacity .4s"><line x1="${X(SAID)}" y1="${Y(SAIDY)}" x2="${X(55)}" y2="${Y(small?-.95:-.55)}" stroke="#eaf4f1" stroke-width="1.5"/><circle cx="${X(SAID)}" cy="${Y(SAIDY)}" r="8" fill="#ff6450" stroke="#eaf4f1" stroke-width="3"/></g>`
+    +`<g id="end" style="transition:opacity .4s"><circle cx="${X(120)}" cy="${Y(ES[121])}" r="6" fill="#ff6450"/><text x="${w}" y="${Y(-2.3)}" text-anchor="end" style="font-size:${small?30:44}px;font-weight:800;fill:#ff8a7a">−3.4%<tspan x="${w}" dy="20" style="font-size:14px;font-weight:500;fill:var(--soft)">by 16:00</tspan></text></g>`
+    +`<line id="hair" y1="${T}" y2="${Bm}" stroke="#eaf4f1" opacity="0"/><circle id="spot" r="5" fill="#eaf4f1" opacity="0"/>`;
+  note.style.left=X(56)+'px';note.style.top=Y(small?.72:.6)+'px';note.style.width=Math.min(400,w-X(56))+'px';reveal(fig.p)};
+const figSize=new ResizeObserver(drawFig);figSize.observe(plot);
+const point=e=>{const r=plot.getBoundingClientRect(),k=fig.w/r.width,m=Math.round(((e.clientX-r.left)*k-fig.L)/(fig.w-fig.L-8)*121-1);if(m<-1||m>120)return leave();const x=fig.X(m),y=fig.Y(ES[m+1]),H=plot.querySelector('#hair'),c=plot.querySelector('#spot');
+  H.setAttribute('x1',x);H.setAttribute('x2',x);H.setAttribute('opacity',.5);c.setAttribute('cx',x);c.setAttribute('cy',y);c.setAttribute('opacity',1);tip.textContent=`${clock(m)}   ${signed(ES[m+1])}`;tip.style.opacity=1;tip.style.left=Math.min(fig.w-tip.offsetWidth,Math.max(0,x-tip.offsetWidth/2))+'px';tip.style.top=Math.min(y+16,plot.clientHeight-70)+'px';note.style.opacity=.25};
+const leave=()=>{tip.style.opacity=0;plot.querySelector('#hair')?.setAttribute('opacity',0);plot.querySelector('#spot')?.setAttribute('opacity',0);reveal(fig.p)};
+plot.addEventListener('pointermove',point);plot.addEventListener('pointerdown',point);plot.addEventListener('pointerleave',leave);
+move([plot.parentElement],(e,q)=>reveal(1-q),.8,.34);
+// Background: only black and one brown, in different strengths.
+const BLACK=[0,0,0], BROWN=[36,23,3], brown=v=>mixc(BLACK,BROWN,v);
+const root=document.documentElement, css=c=>`rgb(${c.map(Math.round)})`;
+const ground=y=>{const K=S0.keys;let i=K.findIndex(k=>k[0]>y);if(i<0)i=K.length;if(!i)return K[0][1];if(i===K.length)return K[i-1][1];const[a,A]=K[i-1],[b,B]=K[i];return mixc(A,B,smooth(0,1,(y-a)/(b-a||1)))};
+const dye=y=>{const b=ground(y);tone.bg=b;const line=css(mixc(b,[205,186,158],.22)),lift=css(mixc(b,[205,186,158],.07));tone.line=line;tone.lift=lift;
+  root.style.setProperty('--bg',css(b));root.style.setProperty('--deep',css(mixc(b.map(v=>v*.6),[205,186,158],.03)));root.style.setProperty('--lift',lift);root.style.setProperty('--line',line)};
+// A probe that ignores the phone's address bar sliding in and out, so the page never jumps.
+const probe=document.body.appendChild(document.createElement('div'));probe.style.cssText='position:fixed;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
+const spaces=()=>{const m=$('modes').offsetHeight;S0.low=heroBox.firstElementChild.offsetHeight-(m?m-26:8);S0.free=[heroText.offsetHeight,...scenes.map(c=>c.offsetTop+c.offsetHeight)]};
+const measure=()=>{const viewH=probe.offsetHeight||innerHeight;spaces();jobs.forEach(j=>j.style.minHeight='');if(getComputedStyle(jobs[0]).position==='sticky'){const tall=Math.max(...jobs.map(j=>j.offsetHeight));jobs.forEach(j=>j.style.minHeight=tall+'px')} // equal cards, so a covered one never peeks out below
+  
+  let useRail=viewH>=600;rail.classList.toggle('on',useRail);
+  if(useRail&&track.offsetHeight+hold.firstElementChild.offsetHeight+24>hold.clientHeight){useRail=false;rail.classList.remove('on')}
+  if(!useRail)rail.style.height='';S0.slide=0;
+  if(useRail){S0.slide=track.scrollWidth-innerWidth;rail.style.height=hold.offsetHeight+S0.slide*1.15+'px'}else{track.style.translate='';panels.forEach(a=>a.style.transform='')}
+  S0.rail=topOf(rail);S0.run=rail.offsetHeight-hold.offsetHeight;S0.pan=panels.map(a=>[a.offsetLeft-track.offsetLeft,a.offsetWidth]);
+  S0.vh=viewH;S0.w=innerWidth;S0.max=document.documentElement.scrollHeight-viewH;
+  const cgTop=topOf(grid);parts.forEach(p=>p.top=p.el.parentElement===grid&&S0.w>600?cgTop:topOf(p.el));
+  S0.hero=heroBox.offsetHeight-heroBox.firstElementChild.offsetHeight;S0.anc=anchors.map(topOf);
+  S0.keys=[[0,BLACK],[.3/LAST*S0.hero,BLACK]];[brown(.25),brown(.5),brown(.75),BROWN].forEach((c,i)=>S0.keys.push([(i+.8)/LAST*S0.hero,c],[(i+1.25)/LAST*S0.hero,c]));
+  [['experience',BLACK],['work',brown(.6)],['projects',BLACK],['certs',BROWN],['education',BLACK],['skills',brown(.5)],['contact',BLACK]].forEach(([id,c])=>{const e=$(id),a=topOf(e);S0.keys.push([a-S0.vh*.35,c],[Math.max(a-S0.vh*.34,a+e.offsetHeight-S0.vh*.8),c])});
+  S0.keys.sort((a,b)=>a[0]-b[0]);S0.line=topOf(line);S0.lh=line.offsetHeight;S0.rows=rows.map(topOf);S0.stack=getComputedStyle(jobs[0]).position==='sticky';
+  S0.sec=links.map(a=>topOf($(a.hash.slice(1))));S0.dirty=1};
+const scrollStep=()=>{
+  const goal=scrollY;if(!S0.dirty&&Math.abs(goal-S0.y)<.3)return;
+  S0.y=S0.y<0||Math.abs(goal-S0.y)<.6?goal:S0.y+(goal-S0.y)*.16;S0.dirty=0;
+  const y=S0.y,{vh,w}=S0;H.y=y;dye(y);
+  nav.style.setProperty('--read',clamp(y/S0.max));
+  const at=y>S0.max-4?links.length-1:S0.sec.findLastIndex(v=>v<y+vh*.4);links.forEach((a,i)=>i===at?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  H.g=Math.min(4,y/S0.hero*LAST);
+  if(y<S0.hero+vh){const o=smooth(0,.62,H.g);heroText.style.transform=`translate3d(0,${-o*vh*.12}px,0) scale(${1+o*o*3.2})`;heroText.style.opacity=1-smooth(.18,.6,H.g);heroText.style.visibility=H.g>.6?'hidden':'visible';
+    scenes.forEach((c,i)=>{const d=H.g-(i+1),v=i===3&&d>0?1:1-smooth(.32,.5,Math.abs(d));c.style.opacity=v;c.style.visibility=v?'visible':'hidden';c.style.transform=`translate3d(${-d*w*.5}px,0,0) scale(${1+Math.max(0,d)*.5})`;
+      [...c.lastElementChild.children].forEach((r,n)=>{const q=1-smooth(-.42+n*.06,-.2+n*.06,d);r.style.opacity=1-q;r.style.translate=`${q*90}px 0`})}); // lines arrive one after another
+    modes.forEach((b,i)=>b.setAttribute('aria-pressed',H.g>.5&&Math.round(H.g)===i+1))}
+  if(S0.slide&&y>S0.rail-vh&&y<S0.rail+S0.run+vh){const x=clamp((y-S0.rail+61)/S0.run)*S0.slide;track.style.translate=`${-x}px 0`;
+    panels.forEach((a,i)=>{const d=Math.max(-1,Math.min(1,(S0.pan[i][0]+S0.pan[i][1]/2-x-w/2)/w));a.style.transform=`rotateY(${-d*34}deg) scale(${1-Math.abs(d)*.14})`})}
+  parts.forEach(p=>{const pos=(p.top-y)/vh, q=(1-Math.cos(clamp((pos-p.to)/(p.from-p.to))*Math.PI))/2;if(q!==p.q||S0.w!==p.w){p.q=q;p.w=S0.w;p.fn(p.el,q,p.i,w)}});
+  jobs.forEach((j,i)=>{const n=S0.anc[i+1],c=S0.stack&&n?clamp(1-(n-y-100)/(vh*.75)):0;j.style.scale=1-c*.06;j.style.filter=c?`brightness(${1-c*.35})`:''});
+  const mark=y+vh*.62;line.style.setProperty('--read',clamp((mark-S0.line-36)/(S0.lh-56)));rows.forEach((r,i)=>r.classList.toggle('lit',mark>S0.rows[i]+30));
+};
+const jump=(y,soft=true)=>scrollTo({top:y,behavior:soft?'smooth':'instant'});
+modes.forEach((b,i)=>b.onclick=()=>jump((i+1)/LAST*S0.hero+2));
+// Panels sit off screen sideways, so links and keyboard focus move the page to the right one.
+const toPanel=(a,soft)=>{const i=panels.indexOf(a);if(!S0.slide||i<0)return false;const x=S0.pan[i][0]+S0.pan[i][1]/2-S0.w/2;jump(S0.rail-61+clamp(x/S0.slide)*S0.run,soft);return true};
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p-"]');if(a&&toPanel($(a.hash.slice(1)),true))e.preventDefault()});
+track.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))toPanel(e.target.closest('article'),false);hold.scrollLeft=0});
+if(still){rows.forEach(r=>r.classList.add('lit'));spaces()}
+else{const pageWatch=new ResizeObserver(measure);pageWatch.observe(document.body);addEventListener('resize',measure);document.fonts?.ready.then(measure);measure()}
+
+const live=new Set(), all=[...document.querySelectorAll('canvas')].map(el=>{
+  const o={el,g:el.getContext('2d'),f:draw[el.dataset.v||el.id],m:{on:0,x:0,y:0}}, host=el.id==='hero'?el.closest('.hero'):el;
+  host.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();o.m={on:1,x:e.clientX-r.left,y:e.clientY-r.top}});
+  host.addEventListener('pointerleave',()=>o.m.on=0);el._o=o;return o});
+const paint=(o,t)=>{const w=o.el.clientWidth,h=o.el.clientHeight;if(!w||!h)return;o.g.setTransform(o.d,0,0,o.d,0,0);o.g.clearRect(0,0,w,h);o.f(o.g,w,h,t,o.m)};
+const sizeWatch=new ResizeObserver(es=>es.forEach(({target:c})=>{const o=c._o;o.d=Math.min(2,devicePixelRatio||1);c.width=c.clientWidth*o.d;c.height=c.clientHeight*o.d;paint(o,still?7:performance.now()/1000)}));
+const seeWatch=new IntersectionObserver(es=>es.forEach(e=>live[e.isIntersecting?'add':'delete'](e.target._o)));
+all.forEach(o=>{sizeWatch.observe(o.el);seeWatch.observe(o.el)});
+if(!still){const loop=n=>{live.forEach(o=>o.d&&paint(o,n/1000));scrollStep();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+
+const setCtx=on=>{$('demo').classList.toggle('on',on);$('alone').setAttribute('aria-pressed',!on);$('ctx').setAttribute('aria-pressed',on);$('score').textContent=on?'+1.00':'−0.02';
+  $('read').textContent=on?'A language model that also reads the question calls it fully hawkish: no pause is coming. S&P 500 futures fell 0.37% in the next minute.':'A model that reads only this sentence calls it neutral. It contains no typical hawkish words.'};
+$('alone').onclick=()=>setCtx(false);$('ctx').onclick=()=>setCtx(true);
+
+const W={th:['work','Fed thesis'],hk:['hackathon','Finance hackathon'],cc:['m-cc','CampusCare'],aw:['m-aws','Self-scaling AWS web app'],hr:['m-hr','HR database'],as:['m-as','Auto Sadad'],sx:['m-sx','Rocket landing capstone'],sk:['m-sk','Stock data collector'],it:['e-it','Al Futtaim internship'],dw:['p-dw','Retail data warehouse'],sg:['p-seg','Credit card clustering'],st:['p-st','Startup failure prediction'],cb:['p-cb','Citi Bike trips'],lk:['e-link','Link Development internship'],bk:['e-bank','Al Arab Bank internship'],ct:['certs','Certificate'],fy:['finyology','FinYology competition']};
+const S={
+ 'Python':{th:'The full pipeline, from audio to regression',hk:'Stock screening and backtest',sg:'Clustering and charts',st:'Cleaning, features and models',cb:'Large-scale analysis with PySpark',sx:'Data collection, maps and models'},
+ 'Machine learning':{sg:'K-Means, hierarchical and Gaussian mixture clustering',st:'Decision tree, random forest and XGBoost',sx:'Four models compared and tuned'},
+ 'Deep learning and NLP':{th:'Fine-tuned BERT, RoBERTa and ModernBERT; compared three open language models'},
+ 'Finance and econometrics':{th:'Regression of S&amp;P 500 and Treasury futures on Fed language, with fixed effects',hk:'Portfolio selection with Sharpe ratio and correlation',bk:'Credit risk and exposure reporting',fy:'FinTech solution for financial inclusion'},
+ 'Business intelligence':{dw:'Star schema, DAX measures and persona dashboards',bk:'KPI dashboards for Central Bank reporting',lk:'AI-assisted performance reports',hr:'Training and performance dashboards'},
+ 'Statistics':{th:'Regression with fixed effects and corrected p-values',hk:'Sharpe ratio, correlation and ARIMA forecasts'},
+ 'SQL':{dw:'22 tables loaded and cleaned with T-SQL procedures',hr:'18 tables and 17 stored procedures in MySQL',sx:'Exploring launch records'},
+ 'Power BI':{dw:'Four interactive dashboards',lk:'AI-assisted performance reports',bk:'Credit exposure dashboards',hr:'Training and performance dashboards'},
+ 'ETL and data modeling':{lk:'Data models and pipelines for enterprise systems',dw:'Three-layer warehouse with star schemas'},
+ 'PySpark':{cb:'1.3 million trip records'},
+ 'AWS':{aw:'EC2, RDS, S3, load balancing and auto scaling',ct:'AWS Academy Cloud Foundations, 2025'},
+ 'Web and mobile apps':{cc:'Led a team of six; React Native and Node.js',as:'Bill payment app built with a team'},
+ 'SAP':{ct:'SAP Business Data Cloud, 2025'}};
+const pick=n=>{$('chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));
+  $('used').innerHTML=`<h3>${n}</h3><ul>`+Object.entries(S[n]).map(([k,v])=>`<li><a href="#${W[k][0]}"><b>${W[k][1]}</b><span>${v}</span></a></li>`).join('')+'</ul>'};
+$('chips').innerHTML=Object.keys(S).map(n=>`<button type="button">${n}</button>`).join('');
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.textContent)};pick('Python');
+
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#m-"]');if(a)$('more').open=true});
+
+$('copy').onclick=async()=>{const b=$('copy');try{await navigator.clipboard.writeText('omar.k1312006@gmail.com');b.textContent='Copied'}catch{b.textContent='Select the address above'}setTimeout(()=>b.textContent='Copy email',2200)};
+}
+</script>
+</body>
+</html>
