@@ -17,17 +17,17 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
 /* Plan: loose data points that arrange themselves into useful things. Black ground that warms to one dark brown and back as you scroll; coral, gold and ice on top. */
-:root{--bg:#000;--deep:#060605;--lift:#0e0d0b;--line:#2d2923;--ink:#eaf4f1;--soft:#a9c6c4;--coral:#ff6450;--gold:#f3c46a;--ice:#8fd6d2}
+:root{--bg:#000;--deep:rgba(15,13,11,.42);--lift:rgba(205,186,158,.07);--line:rgba(205,186,158,.22);--ink:#eaf4f1;--soft:#a9c6c4;--coral:#ff6450;--gold:#f3c46a;--ice:#8fd6d2}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:76px}
-body{margin:0;background:var(--bg);color:var(--ink);color-scheme:dark;font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+html{background:#000}#tint{position:fixed;inset:0;height:100lvh;z-index:-1;background:#241703;opacity:0;will-change:opacity;pointer-events:none}body{margin:0;color:var(--ink);color-scheme:dark;font:17px/1.55 Archivo,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
 h1,h2,h3{font-stretch:118%;font-weight:700;line-height:1.05;margin:0;text-wrap:balance}
 h2{font-size:clamp(32px,4.6vw,50px)}h3{font-size:22px;line-height:1.2}
 p{margin:0;max-width:64ch}a{color:inherit}canvas{display:block;width:100%}
 .band{padding:clamp(56px,8vw,104px) max(5vw,16px)}.in{max-width:1180px;margin:auto}
 .soft{color:var(--soft)}.small{font-size:14px;line-height:1.5}
 .btn{gap:9px;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:6px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 16px/1.2 Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.btn:hover{background:var(--ink);color:var(--deep)}.btn.main{background:var(--coral);border-color:var(--coral);color:#260703}.btn.main:hover{background:#ff8474;border-color:#ff8474}
+.btn:hover{background:var(--ink);color:#060605}.btn.main{background:var(--coral);border-color:var(--coral);color:#260703}.btn.main:hover{background:#ff8474;border-color:#ff8474}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
 @media(max-width:480px){.hero .top h1{font-size:min(46px,10.6vw)!important;white-space:nowrap}.contact .mail{font-size:min(21px,5.1vw)!important}}
@@ -108,7 +108,7 @@ p{margin:0;max-width:64ch}a{color:inherit}canvas{display:block;width:100%}
 .demo{background:var(--deep);border-radius:10px;padding:clamp(20px,3vw,34px)}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:8px;padding:4px;margin:18px 0 24px}
 .seg button{min-height:46px;border:0;border-radius:6px;background:none;color:var(--soft);font:600 15px/1.2 Archivo,Arial,sans-serif;cursor:pointer;padding:6px 10px;transition:background .25s,color .25s}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--deep)}
+.seg button[aria-pressed=true]{background:var(--ink);color:#060605}
 .ask{transition:opacity .4s;opacity:.6}.on .ask{opacity:1}
 .say{font-size:clamp(20px,2.3vw,25px);line-height:1.3;font-weight:600;margin-top:16px}
 .scale{position:relative;height:14px;border-radius:7px;margin:64px 0 10px;background:linear-gradient(90deg,var(--gold),#35646a 50%,var(--coral))}
@@ -277,7 +277,7 @@ p{margin:0;max-width:64ch}a{color:inherit}canvas{display:block;width:100%}
 </main>
 
 <style>
-.contact{position:relative;overflow:hidden;background:var(--bg);padding-bottom:150px}
+.contact{position:relative;overflow:hidden;padding-bottom:150px}
 .contact .mail{display:block;font-size:clamp(21px,4.6vw,50px);font-weight:700;font-stretch:112%;line-height:1.15;margin:22px 0 28px;text-decoration-color:var(--coral);text-decoration-thickness:3px;text-underline-offset:.16em;overflow-wrap:anywhere}
 .contact canvas{position:absolute;left:0;bottom:0;height:130px}
 footer{background:var(--deep);padding:22px max(5vw,16px);font-size:15px;color:var(--soft)}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;align-items:center}footer a{line-height:44px}
@@ -289,6 +289,8 @@ footer{background:var(--deep);padding:22px max(5vw,16px);font-size:15px;color:va
 .cg .lg-aws{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNTYgMTUzIj48cGF0aCBmaWxsPSIjMjUyZjNlIiBkPSJNNzIuMzkyIDU1LjQzOGMwIDMuMTM3LjM0IDUuNjguOTMzIDcuNTQ1YTQ1LjQgNDUuNCAwIDAgMCAyLjcxMiA2LjEwM2MuNDI0LjY3OC41OTMgMS4zNTYuNTkzIDEuOTVjMCAuODQ3LS41MDggMS42OTUtMS42MSAyLjU0M2wtNS4zNCAzLjU2Yy0uNzYzLjUwOS0xLjUyNi43NjMtMi4yMDUuNzYzYy0uODQ3IDAtMS42OTUtLjQyNC0yLjU0My0xLjE4N2EyNiAyNiAwIDAgMS0zLjA1MS0zLjk4NGMtLjg0OC0xLjQ0LTEuNjk2LTMuMDUyLTIuNjI4LTUuMDAxcS05LjkxOSAxMS42OTctMjQuOTIyIDExLjY5OGMtNy4xMiAwLTEyLjgtMi4wMzUtMTYuOTU0LTYuMTAzYy00LjE1My00LjA3LTYuMjcyLTkuNDk1LTYuMjcyLTE2LjI3NmMwLTcuMjA1IDIuNTQzLTEzLjA1NCA3LjcxNC0xNy40NjJjNS4xNy00LjQwOCAxMi4wMzctNi42MTIgMjAuNzY4LTYuNjEyYzIuODgyIDAgNS44NDkuMjU0IDguOTg1LjY3OGMzLjEzNy40MjQgNi4zNTggMS4xMDIgOS43NDkgMS44NjVWMjkuMzNjMC02LjQ0My0xLjM1Ny0xMC45MzUtMy45ODUtMTMuNTYzYy0yLjcxMi0yLjYyOC03LjI5LTMuOS0xMy44MTctMy45Yy0yLjk2NyAwLTYuMDE4LjM0LTkuMTU1IDEuMTAzcy02LjE4OCAxLjY5NS05LjE1NSAyLjg4MmMtMS4zNTYuNTkzLTIuMzczLjkzMi0yLjk2NyAxLjEwMnMtMS4wMTcuMjU0LTEuMzU2LjI1NGMtMS4xODcgMC0xLjc4LS44NDgtMS43OC0yLjYyOHYtNC4xNTRjMC0xLjM1Ni4xNy0yLjM3My41OTMtMi45NjZjLjQyNC0uNTk0IDEuMTg3LTEuMTg3IDIuMzc0LTEuNzhxNC40NS0yLjI5IDEwLjY4LTMuODE1QzMzLjkwOC43NjMgMzguMzE2LjI1NSA0Mi45NzguMjU1YzEwLjA4OCAwIDE3LjQ2MyAyLjI4OCAyMi4yMSA2Ljg2NmM0LjY2MiA0LjU3NyA3LjAzNiAxMS41MjggNy4wMzYgMjAuODUzdjI3LjQ2NHpNMzcuOTc2IDY4LjMyM2MyLjc5OCAwIDUuNjgtLjUwOCA4LjczMS0xLjUyNmMzLjA1Mi0xLjAxNyA1Ljc2NS0yLjg4MiA4LjA1My01LjQyNWMxLjM1Ny0xLjYxIDIuMzc0LTMuMzkgMi44ODItNS40MjVjLjUwOS0yLjAzNC44NDgtNC40OTMuODQ4LTcuMzc1di0zLjU2YTcxIDcxIDAgMCAwLTcuNzk5LTEuNDQxYTY0IDY0IDAgMCAwLTcuOTY4LS41MDljLTUuNjggMC05LjgzMyAxLjEwMi0xMi42MyAzLjM5MXMtNC4xNTQgNS41MS00LjE1NCA5Ljc0OGMwIDMuOTg0IDEuMDE3IDYuOTUxIDMuMTM2IDguOTg2YzIuMDM1IDIuMTE5IDUuMDAyIDMuMTM2IDguOTAxIDMuMTM2bTY4LjA2OSA5LjE1NWMtMS41MjYgMC0yLjU0My0uMjU0LTMuMjIxLS44NDhjLS42NzgtLjUwOC0xLjI3Mi0xLjY5NS0xLjc4LTMuMzA1TDgxLjEyNCA3Ljc5OWMtLjUxLTEuNjk2LS43NjQtMi43OTgtLjc2NC0zLjM5MWMwLTEuMzU2LjY3OC0yLjEyIDIuMDM1LTIuMTJoOC4zMDdjMS42MSAwIDIuNzEzLjI1NSAzLjMwNi44NDhjLjY3OC41MDkgMS4xODcgMS42OTYgMS42OTUgMy4zMDZsMTQuMjQxIDU2LjExN2wxMy4yMjQtNTYuMTE3Yy40MjQtMS42OTUuOTMzLTIuNzk3IDEuNjEtMy4zMDZjLjY3OS0uNTA4IDEuODY2LS44NDcgMy4zOTItLjg0N2g2Ljc4MWMxLjYxIDAgMi43MTMuMjU0IDMuMzkuODQ3Yy42NzkuNTA5IDEuMjcyIDEuNjk2IDEuNjExIDMuMzA2bDEzLjM5NCA1Ni43OTVMMTY4LjAxIDYuNDQyYy41MDgtMS42OTUgMS4xMDItMi43OTcgMS42OTUtMy4zMDZjLjY3OC0uNTA4IDEuNzgtLjg0NyAzLjMwNi0uODQ3aDcuODgzYzEuMzU3IDAgMi4xMi42NzggMi4xMiAyLjExOWMwIC40MjQtLjA4NS44NDgtLjE3IDEuMzU2cy0uMjU0IDEuMTg3LS41OTMgMi4xMmwtMjAuNDMgNjUuNTI1cS0uNzYyIDIuNTQ0LTEuNzggMy4zMDZjLS42NzguNTA5LTEuNzguODQ4LTMuMjIuODQ4aC03LjI5Yy0xLjYxMSAwLTIuNzEzLS4yNTQtMy4zOTItLjg0OGMtLjY3OC0uNTkzLTEuMjcxLTEuNjk1LTEuNjEtMy4zOWwtMTMuMTQtNTQuNjc2bC0xMy4wNTQgNTQuNTljLS40MjMgMS42OTYtLjkzMiAyLjc5OC0xLjYxIDMuMzkxYy0uNjc4LjU5NC0xLjg2NS44NDgtMy4zOS44NDh6bTEwOC45MjcgMi4yODljLTQuNDA4IDAtOC44MTYtLjUwOS0xMy4wNTQtMS41MjZjLTQuMjM5LTEuMDE3LTcuNTQ0LTIuMTItOS43NDgtMy4zOWMtMS4zNTctLjc2NC0yLjI5LTEuNjExLTIuNjI4LTIuMzc0YTYgNiAwIDAgMS0uNTA5LTIuMzc0VjY1Ljc4YzAtMS43OC42NzgtMi42MjggMS45NS0yLjYyOGE0LjggNC44IDAgMCAxIDEuNTI2LjI1NWMuNTA4LjE3IDEuMjcxLjUwOCAyLjExOS44NDdhNDYgNDYgMCAwIDAgOS4zMjQgMi45NjdhNTEgNTEgMCAwIDAgMTAuMDg4IDEuMDE3YzUuMzQgMCA5LjQ5NC0uOTMyIDEyLjM3Ni0yLjc5N3M0LjQwOC00LjU3NyA0LjQwOC04LjA1M2MwLTIuMzczLS43NjMtNC4zMjMtMi4yODktNS45MzRzLTQuNDA4LTMuMDUxLTguNTYxLTQuNDA4bC0xMi4yOTItMy44MTRjLTYuMTg4LTEuOTUtMTAuNzY1LTQuODMyLTEzLjU2My04LjY0N2MtMi43OTctMy43My00LjIzOC03Ljg4My00LjIzOC0xMi4yOTFxMC01LjM0IDIuMjg5LTkuNDFjMS41MjUtMi43MTIgMy41Ni01LjA4NSA2LjEwMy02Ljk1YzIuNTQzLTEuOTUgNS40MjUtMy4zOTEgOC44MTYtNC40MDhjMy4zOS0xLjAxNyA2Ljk1LTEuNDQxIDEwLjY4LTEuNDQxYzEuODY1IDAgMy44MTUuMDg1IDUuNjguMzM5YzEuOTUuMjU0IDMuNzMuNTkzIDUuNTEuOTMyYzEuNjk1LjQyNCAzLjMwNi44NDggNC44MzIgMS4zNTdxMi4yODguNzYyIDMuNTYgMS41MjVjMS4xODcuNjc5IDIuMDM0IDEuMzU3IDIuNTQzIDIuMTJxLjc2MyAxLjAxNy43NjMgMi43OTd2My45ODRjMCAxLjc4LS42NzggMi43MTMtMS45NSAyLjcxM2MtLjY3OCAwLTEuNzgtLjM0LTMuMjItMS4wMThxLTcuMjUtMy4zMDYtMTYuMjc2LTMuMzA2Yy00LjgzMiAwLTguNjQ3Ljc2My0xMS4yNzUgMi4zNzRjLTIuNjI3IDEuNjEtMy45ODQgNC4wNjktMy45ODQgNy41NDRjMCAyLjM3NC44NDggNC40MDggMi41NDMgNi4wMTlzNC44MzIgMy4yMjEgOS4zMjUgNC42NjJsMTIuMDM3IDMuODE1YzYuMTAzIDEuOTUgMTAuNTExIDQuNjYyIDEzLjEzOSA4LjEzN3MzLjkgNy40NiAzLjkgMTEuODY4YzAgMy42NDUtLjc2NCA2Ljk1MS0yLjIwNSA5LjgzM2MtMS41MjUgMi44ODItMy41NiA1LjQyNS02LjE4OCA3LjQ2Yy0yLjYyOCAyLjExOS01Ljc2NCAzLjY0NS05LjQwOSA0Ljc0N2MtMy44MTUgMS4xODctNy43OTkgMS43OC0xMi4xMjIgMS43OCIvPjxwYXRoIGZpbGw9IiNmOTAiIGQ9Ik0yMzAuOTkzIDEyMC45NjRjLTI3Ljg4OCAyMC41OTktNjguNDA4IDMxLjUzNC0xMDMuMjQ3IDMxLjUzNGMtNDguODI3IDAtOTIuODIxLTE4LjA1Ni0xMjYuMDUtNDguMDY0Yy0yLjYyOC0yLjM3My0uMjU1LTUuNTk0IDIuODgxLTMuNzNjMzUuOTQyIDIwLjg1NCA4MC4yNzYgMzMuNDg0IDEyNi4xMzYgMzMuNDg0YzMwLjk0IDAgNjQuOTMyLTYuNDQyIDk2LjIxMi0xOS42NjZjNC42NjItMi4xMiA4LjY0NiAzLjA1MiA0LjA2OCA2LjQ0Mm0xMS42MTQtMTMuMjI0Yy0zLjU2LTQuNTc3LTIzLjU2Ni0yLjIwNC0zMi42MzYtMS4xMDJjLTIuNzEzLjM0LTMuMTM3LTIuMDM0LS42NzgtMy44MTRjMTUuOTM2LTExLjE5IDQyLjEzLTcuOTY4IDQ1LjE4MS00LjIzOWMzLjA1MiAzLjgxNS0uODQ4IDMwLjAwOC0xNS43NjcgNDIuNTU0Yy0yLjI4OCAxLjk1LTQuNDkyLjkzMy0zLjQ3NS0xLjYxYzMuMzktOC4zOTMgMTAuOTM1LTI3LjI5NiA3LjM3NS0zMS43ODkiLz48L3N2Zz4=)!important}
 .cg .lg-sap{background-image:url(data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgMjU0Ij48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9IlNWR0c2Nm1GOEpkIiB4MT0iNTAlIiB4Mj0iNTAlIiB5MT0iMCUiIHkyPSIxMDAuMDAyJSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzAwYWVlZiIvPjxzdG9wIG9mZnNldD0iMjEuMiUiIHN0b3AtY29sb3I9IiMwMDk3ZGMiLz48c3RvcCBvZmZzZXQ9IjUxLjklIiBzdG9wLWNvbG9yPSIjMDA3Y2M1Ii8+PHN0b3Agb2Zmc2V0PSI3OS4yJSIgc3RvcC1jb2xvcj0iIzAwNmNiOCIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iIzAwNjZiMyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPjxwYXRoIGZpbGw9InVybCgjU1ZHRzY2bUY4SmQpIiBkPSJNMCAyNTMuMjgxaDI1OC43NjRMNTEyIDBIMHoiLz48cGF0aCBmaWxsPSIjZmZmIiBkPSJNMzAzLjg0OCA1MC42NTZIMjUzLjI4bC4xNyAxMTguOTNsLTQ0LjAzMi0xMTguOTc1aC00My42NmwtMzcuNTg3IDk5LjM2Yy0zLjk5Ni0yNS4yODMtMzAuMTM1LTM0LjAwNy01MC43MDItNDAuNTQyYy0xMy41ODEtNC4zNjItMjcuOTk2LTEwLjc3OS0yNy44NS0xNy44N2MuMTEzLTUuODIgNy43MTItMTEuMjE4IDIyLjgxMy0xMC40MTNjMTAuMTMxLjU0NiAxOS4wOCAxLjM2MiAzNi44ODMgOS45NjJsMTcuNTA1LTMwLjUwNmMtMTYuMjMzLTguMjYzLTM4LjY3OS0xMy40OC01Ny4wODQtMTMuNDk3aC0uMTEzYy0yMS40NjEgMC0zOS4zMzEgNi45NS01MC40MDggMTguNDA1QzExLjQ5MyA3My41MDIgNy4zMjggODMuNjY3IDcuMTYgOTQuOTA3Yy0uMjgyIDE1LjQ2NyA1LjM4NiAyNi40MzIgMTcuMjk2IDM1LjE5NWMxMC4wNjQgNy4zNzQgMjIuOTM2IDEyLjE1OCAzNC4yNzcgMTUuNjdjMTMuOTg3IDQuMzM0IDI1LjQxMyA4LjEwNSAyNS4yNzIgMTYuMTMxYy0uMTEyIDIuOTI3LTEuMjE2IDUuNjYyLTMuMzIgNy44NjljLTMuNDkgMy42MDItOC44MzcgNC45NTMtMTYuMjM5IDUuMWMtMTQuMjguMzAzLTI0Ljg2LTEuOTQzLTQxLjcyNC0xMS45MWwtMTUuNTc0IDMwLjljMTYuODQ2IDkuNTggMzQuNzI4IDE0LjM4NiA1NS4wNDcgMTQuMzg2bDQuNTctLjAzNGMxNy42ODUtLjMyIDMyLjAzNy00LjU1OSA0My40NC0xMy43MzNjLjY1NC0uNTI0IDEuMjM5LTEuMDUzIDEuODQ3LTEuNTg4bC0xLjkxNCA5Ljg2Mmw0Mi42NjQtLjEzNWw3LjY1NS0xOS41OTljOC4wNDggMi43NDcgMTcuMiA0LjI2NyAyNi45MTUgNC4yNjdjOS40NjcgMCAxOC4zNzEtMS40NDEgMjYuMjY4LTQuMDNsNS4zMzYgMTkuMzYybDc2LjU0Ny4wNzNsLjE4Ni00NC42OGgxNi4yODljMzkuMzcxIDAgNjIuNjQ1LTIwLjAzNyA2Mi42NDUtNTMuNjM5Yy0uMDEzLTM3LjQyMy0yMi42MzgtNTMuNzIzLTcwLjc5NS01My43MjN6TTE4Ny4zNzIgMTUyLjMxOGMtNS44ODIgMC0xMS4zOTgtMS4wMjUtMTYuMTQyLTIuODI2bDE1Ljk2Mi01MC40MDNoLjMxbDE1LjcwMyA1MC41NDRjLTQuNzI4IDEuNjg5LTEwLjExNSAyLjY4NS0xNS44MzkgMi42ODV6bTExOS40MzYtMjguOTU5aC0xMS4xMVY4Mi43NGgxMS4xMTZjMTQuODAzIDAgMjYuNjIzIDQuOTMgMjYuNjIzIDIwLjA0OGMtLjAxMyAxNS42NDctMTEuODIgMjAuNTcyLTI2LjYyMyAyMC41NzIiLz48L3N2Zz4=)!important}
 .cg article{container-type:inline-size}@container (max-width:275px){.cg .who b{font-size:30px}.cg .who i{width:60px;height:46px;padding:8px 10px}}
+.seg,.cards canvas{background:rgba(0,0,0,.3)}.job{background:#0e0d0b}.cg article{background:#30220e}.cg article:hover{background:#493a25}.cg article:first-child{background:var(--coral)}.cg article:first-child:hover{background:#ff7664}.line .row::before{background:#060605;border-color:#2d2923}.line .row.lit::before{background:var(--coral);border-color:var(--coral)}
+.hero .top,.scene{will-change:transform,opacity}.scene dl>div{will-change:translate,opacity}.rail.on #track{will-change:translate}.rail.on article{will-change:transform}
 </style>
 <section class="band contact" id="contact"><div class="in">
   <h2>Let’s talk</h2><p class="soft" style="margin-top:14px">Email is the best way to reach me.</p>
@@ -300,6 +302,7 @@ footer{background:var(--deep);padding:22px max(5vw,16px);font-size:15px;color:va
 <script>
 {
 if(!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h){this.rect(x,y,w,h)}; // older iPhones
+const lite=matchMedia('(pointer:coarse)').matches||innerWidth<700; // phones and tablets
 const $=i=>document.getElementById(i), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const C={gold:[243,196,106],coral:[255,100,80],ice:[143,214,210],teal:[63,128,134]};
 const clamp=v=>Math.min(1,Math.max(0,v)), rgb=(c,a=1)=>`rgba(${c[0]|0},${c[1]|0},${c[2]|0},${a})`, mix=(a,b,t)=>a+(b-a)*t, mixc=(a,b,t)=>a.map((v,i)=>mix(v,b[i],t));
@@ -339,8 +342,33 @@ const shapes=[
   make(i=>{const a=i%nx,b=Math.min(nz-1,i/nx|0),u=a/(nx-1),v=b/(nz-1),y=trend(u)*1.9-.95+Math.sin(v*5+u*6)*.13*(1-v);return[-1.5+3*u,y,-.9+1.8*v,b===nz-1?C.coral:mixc(C.teal,C.gold,clamp(trend(u)*1.25)),b===nz-1?10:5.5]})];
 const angle=[t=>(t*.16)%TAU,t=>(t*.3)%TAU,t=>.5+Math.sin(t*.35)*.35,t=>-.55+Math.sin(t*.3)*.3,t=>-.35+Math.sin(t*.3)*.25], tilt=[.32,.42,.16,.46,.3];
 const delay=make(i=>hash(i+33)*.2), fling=make(i=>.5+hash(i+77)*2.2), deep=new Float32Array(N), order=make(i=>i);
+// Graphics-chip version of the opening: the same points, moved by the GPU, so phones stay smooth. Falls back to the version above.
+const heroGL=el=>{const gl=el.getContext('webgl',{alpha:true,antialias:false,depth:true,powerPreference:'high-performance'});if(!gl)return null;
+  let pr,nt,U,V,bufs,extra,netBuf;
+  const prog=(v,f)=>{const p=gl.createProgram();[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]].forEach(([k,s])=>{const o=gl.createShader(k);gl.shaderSource(o,s);gl.compileShader(o);gl.attachShader(p,o)});gl.linkProgram(p);return gl.getProgramParameter(p,gl.LINK_STATUS)?p:null};
+  const load=d=>{const b=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,b);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);return b};
+  const init=()=>{pr=prog(`precision highp float;attribute vec3 a,b,ca,cb;attribute float za,zb;attribute vec2 e;uniform float f,R,unit,dpr;uniform vec4 rot,m;uniform vec2 size,c;uniform vec3 bg;varying vec3 col;
+    void main(){float s=smoothstep(.25+e.x,.62+e.x,f),burst=1.+sin(s*3.14159265)*e.y;vec3 v=mix(a,b,s)*burst;
+      float X=v.x*rot.x+v.z*rot.y,Z=v.z*rot.x-v.x*rot.y,Y=v.y*rot.z-Z*rot.w,D=Z*rot.z+v.y*rot.w,p=5./max(.3,5.-D);
+      vec2 q=c+vec2(X,-Y)*R*p;if(m.z>.5){vec2 d=q-m.xy;float l=max(length(d),.001);if(l<90.)q+=d/l*(90.-l)*.5;}
+      float lit=clamp(.6+D*.42,0.,1.)*.9+.1;col=mix(bg,mix(ca,cb,s),lit);
+      gl_Position=D>4.6?vec4(2.,2.,2.,1.):vec4(q.x/size.x*2.-1.,1.-q.y/size.y*2.,-D/9.,1.);gl_PointSize=max(1.,mix(za,zb,s)*unit*p*dpr);}`,
+      'precision mediump float;varying vec3 col;void main(){gl_FragColor=vec4(col,1.);}');
+    nt=prog('attribute vec2 p;attribute vec4 k;uniform vec2 size;varying vec4 col;void main(){col=k;gl_Position=vec4(p.x/size.x*2.-1.,1.-p.y/size.y*2.,0.,1.);}','precision mediump float;varying vec4 col;void main(){gl_FragColor=vec4(col.rgb*col.a,col.a);}');
+    if(!pr||!nt)return false;
+    U=n=>gl.getUniformLocation(pr,n);const un={};['f','R','unit','dpr','rot','m','size','c','bg'].forEach(n=>un[n]=U(n));U=un;V={};['a','b','ca','cb','za','zb','e'].forEach(n=>V[n]=gl.getAttribLocation(pr,n));
+    V.p=gl.getAttribLocation(nt,'p');V.k=gl.getAttribLocation(nt,'k');V.size=gl.getUniformLocation(nt,'size');
+    bufs=shapes.map(s=>load(s.flatMap(p=>[p[0],p[1],p[2],p[3][0]/255,p[3][1]/255,p[3][2]/255,p[4]])));extra=load(delay.flatMap((d,i)=>[d,fling[i]]));netBuf=gl.createBuffer();return true};
+  if(!init())return null;
+  el.addEventListener('webglcontextlost',e=>{e.preventDefault();pr=null});el.addEventListener('webglcontextrestored',init);
+  const at=(l,n,stride,off)=>{gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,n,gl.FLOAT,false,stride*4,off*4)};
+  return (w,h,dpr,S)=>{if(!pr||gl.isContextLost())return;gl.viewport(0,0,el.width,el.height);gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+    if(S.net.length){gl.useProgram(nt);gl.disable(gl.DEPTH_TEST);gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);gl.bindBuffer(gl.ARRAY_BUFFER,netBuf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(S.net),gl.DYNAMIC_DRAW);at(V.p,2,6,0);at(V.k,4,6,2);gl.uniform2f(V.size,w,h);gl.drawArrays(gl.TRIANGLES,0,S.net.length/6);gl.disable(gl.BLEND)}
+    gl.useProgram(pr);gl.enable(gl.DEPTH_TEST);
+    gl.bindBuffer(gl.ARRAY_BUFFER,bufs[S.k]);at(V.a,3,7,0);at(V.ca,3,7,3);at(V.za,1,7,6);gl.bindBuffer(gl.ARRAY_BUFFER,bufs[S.k+1]);at(V.b,3,7,0);at(V.cb,3,7,3);at(V.zb,1,7,6);gl.bindBuffer(gl.ARRAY_BUFFER,extra);at(V.e,2,2,0);
+    gl.uniform1f(U.f,S.f);gl.uniform1f(U.R,S.R);gl.uniform1f(U.unit,S.unit);gl.uniform1f(U.dpr,dpr);gl.uniform4f(U.rot,S.cA,S.sA,S.cB,S.sB);gl.uniform4f(U.m,S.m.x,S.m.y,S.m.on,0);gl.uniform2f(U.size,w,h);gl.uniform2f(U.c,S.cx,S.cy);gl.uniform3f(U.bg,tone.bg[0]/255,tone.bg[1]/255,tone.bg[2]/255);gl.drawArrays(gl.POINTS,0,N)}};
 const draw={
-  hero(g,w,h,t,m){
+  hero(g,w,h,t,m,o){
     const G=H.g,k=Math.min(3,G|0),f=G-k,A=shapes[k],B=shapes[k+1],small=w<860&&h>440,intro=1-smooth(0,.7,G),all=smooth(.3,.75,f);
     const puff=1+.16*Math.sin(all*Math.PI); let cx,cy,R;
     if(small){ // stacked layout: centre the shape in the space the text leaves free
@@ -350,6 +378,11 @@ const draw={
     const cA=Math.cos(ry),sA=Math.sin(ry),cB=Math.cos(rx),sB=Math.sin(rx);
     const see=(x,y,z)=>{const X=x*cA+z*sA,Z=z*cA-x*sA,Y=y*cB-Z*sB,D=Z*cB+y*sB,p=5/Math.max(.3,5-D);return[cx+X*R*p,cy-Y*R*p,p,D]};
     const net=Math.max(0,k===1?smooth(.8,1,f):k===2?1-smooth(.12,.32,f):0);
+    if(o?.gpu){const out=[],quad=(a,b,c,d,k)=>[a,b,c,a,c,d].forEach(q=>out.push(q[0],q[1],...k));
+      if(net){const P=ringNodes.map(n=>see(n.x,n.y,n.z)),line=[C.ice[0]/255,C.ice[1]/255,C.ice[2]/255,.2*net],dot=[C.gold[0]/255,C.gold[1]/255,C.gold[2]/255,net],dots=[];
+        ringNodes.forEach((a,i)=>ringNodes.forEach((b,j)=>{if(b.l!==a.l+1)return;const q=P[i],r=P[j],dx=r[0]-q[0],dy=r[1]-q[1],l=Math.hypot(dx,dy)||1,X=-dy/l*.65,Y=dx/l*.65;quad([q[0]+X,q[1]+Y],[r[0]+X,r[1]+Y],[r[0]-X,r[1]-Y],[q[0]-X,q[1]-Y],line);
+          if(hash(i*31+j)>.62){const u=(t*.5+hash(i+j*7))%1;dots.push([mix(q[0],r[0],u),mix(q[1],r[1],u)])}}));dots.forEach(([x,y])=>quad([x-3,y-3],[x+3,y-3],[x+3,y+3],[x-3,y+3],dot))}
+      return o.gpu(w,h,o.d,{k,f,R,cx,cy,cA,sA,cB,sB,m,net:out,unit:Math.max(.55,R/260)})}
     if(net){g.lineWidth=1.3;const P=ringNodes.map(n=>see(n.x,n.y,n.z));ringNodes.forEach((a,i)=>ringNodes.forEach((b,j)=>{if(b.l!==a.l+1)return;const q=P[i],r=P[j];g.strokeStyle=rgb(C.ice,.2*net);g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(r[0],r[1]);g.stroke();
       if(hash(i*31+j)>.62){const u=(t*.5+hash(i+j*7))%1;g.fillStyle=rgb(C.gold,net);g.fillRect(mix(q[0],r[0],u)-3,mix(q[1],r[1],u)-3,6,6)}}))}
     const unit=Math.max(.55,R/260);
@@ -418,7 +451,7 @@ const move=(els,fn,from=1,to=.55)=>els.forEach((el,i)=>parts.push({el,fn,i,from,
 move(all$('main h2, #contact h2'),(e,q,i,w)=>e.style.translate=`${-q*Math.max(12,w*.045)}px ${q*50}px`,1,.7);
 move([$('demo')],(e,q)=>e.style.translate=`0 ${q*130}px`,1,.35);
 move(all$('.cg article'),(e,q,i,w)=>{const g=e.parentElement,dx=g.clientWidth/2-(e.offsetLeft-g.offsetLeft)-e.offsetWidth/2,k=w>600;e.style.translate=`${k?dx*q*.95:(i%2?1:-1)*w*.3*q}px ${k?q*(i>2?-60:170):0}px`;e.style.rotate=`${(k?(i-2.5)*13:(i%2?8:-8))*q}deg`;e.style.scale=1+q*(k?.35:.06)},1,.36);
-move([$('work'),$('skills')],(e,q)=>{e.style.scale=1-q*.24;e.style.borderRadius=`${q*80}px`},1,.3); // whole sections grow to fill the screen
+if(!lite)move([$('work'),$('skills')],(e,q)=>{e.style.scale=1-q*.24;e.style.borderRadius=`${q*80}px`},1,.3); // whole sections grow to fill the screen
 move(all$('#chips button'),(e,q,i)=>e.style.translate=`${q*(30+i%4*26)}px 0`,1,.72);
 // Thesis figure: 2 November 2022, one value per minute from 13:59 to 16:00. The line draws itself as you scroll.
 const ES=[-1.18,-1.17,-0.53,-0.22,-0.23,-0.19,-0.21,-0.27,-0.09,-0.24,-0.13,-0.24,-0.33,-0.46,-0.28,-0.36,-0.29,-0.37,-0.43,-0.62,-0.5,-0.43,-0.45,-0.44,-0.34,-0.3,-0.32,-0.31,-0.27,-0.18,-0.09,0.0,-0.09,-0.34,-0.19,-0.26,-0.25,0.13,-1.01,-1.36,-1.09,-0.91,-0.96,-0.57,-0.48,-0.49,-0.75,-0.69,-0.93,-1.1,-1.05,-1.15,-1.52,-2.06,-2.03,-2.2,-2.01,-2.02,-2.01,-2.04,-1.81,-1.9,-1.73,-1.79,-1.78,-1.76,-1.82,-1.69,-1.76,-1.75,-1.34,-1.3,-1.51,-1.56,-1.56,-1.67,-1.75,-1.98,-2.09,-1.98,-2.02,-2.21,-2.36,-2.37,-2.37,-2.48,-2.52,-2.67,-2.74,-2.89,-2.99,-2.81,-3.0,-2.93,-3.02,-2.93,-2.97,-2.98,-2.9,-2.75,-2.85,-2.81,-2.91,-2.89,-2.9,-2.89,-2.85,-2.95,-3.08,-3.13,-3.09,-3.04,-3.15,-3.22,-3.34,-3.37,-3.32,-3.23,-3.27,-3.28,-3.29,-3.43], TALK=[[37.5,38.4],[38.7,41.4],[41.8,42.6],[43.2,45.0],[45.3,46.4],[46.8,50.2],[50.8,52.8],[53.4,56.8],[57.3,59.3],[59.7,60.6],[61.3,63.3],[63.9,64.5],[64.8,66.3],[67.0,68.8],[69.1,70.8],[71.1,72.7],[73.0,75.4]];
@@ -445,10 +478,10 @@ plot.addEventListener('pointermove',point);plot.addEventListener('pointerdown',p
 move([plot.parentElement],(e,q)=>reveal(1-q),.8,.34);
 // Background: only black and one brown, in different strengths.
 const BLACK=[0,0,0], BROWN=[36,23,3], brown=v=>mixc(BLACK,BROWN,v);
-const root=document.documentElement, css=c=>`rgb(${c.map(Math.round)})`;
+const css=c=>`rgb(${c.map(Math.round)})`, tint=document.body.appendChild(document.createElement('div')), solids=[document.querySelector('.nav'),$('modes'),...document.querySelectorAll('.hero .btn')];tint.id='tint';let tinted='';
 const ground=y=>{const K=S0.keys;let i=K.findIndex(k=>k[0]>y);if(i<0)i=K.length;if(!i)return K[0][1];if(i===K.length)return K[i-1][1];const[a,A]=K[i-1],[b,B]=K[i];return mixc(A,B,smooth(0,1,(y-a)/(b-a||1)))};
 const dye=y=>{const b=ground(y);tone.bg=b;const line=css(mixc(b,[205,186,158],.22)),lift=css(mixc(b,[205,186,158],.07));tone.line=line;tone.lift=lift;
-  root.style.setProperty('--bg',css(b));root.style.setProperty('--deep',css(mixc(b.map(v=>v*.6),[205,186,158],.03)));root.style.setProperty('--lift',lift);root.style.setProperty('--line',line)};
+  tint.style.opacity=(b[0]/BROWN[0]).toFixed(3);const c=css(b);if(c!==tinted){tinted=c;solids.forEach(e=>e.style.setProperty('--bg',c))}};
 // A probe that ignores the phone's address bar sliding in and out, so the page never jumps.
 const probe=document.body.appendChild(document.createElement('div'));probe.style.cssText='position:fixed;top:0;width:0;height:100vh;height:100svh;visibility:hidden;pointer-events:none';
 const spaces=()=>{const m=$('modes').offsetHeight;S0.low=heroBox.firstElementChild.offsetHeight-(m?m-26:8);S0.free=[heroText.offsetHeight,...scenes.map(c=>c.offsetTop+c.offsetHeight)]};
@@ -459,14 +492,16 @@ const sceneAt=y=>{const v=y/S0.hero*END;let i=KNOTS.findIndex(k=>k[0]>v);if(i<0)
 const px=v=>v/END*S0.hero, scrollOf=g=>{const i=Math.max(1,KNOTS.findIndex(k=>k[1]>=g)),[a,A]=KNOTS[i-1],[b,B]=KNOTS[i];return px(a+(b-a)*(g-A)/(B-A))};
 const edge=(i,dir)=>px(i?KNOTS[dir>0?i*2+1:i*2][0]:dir>0?6:0);
 // Wheel and trackpad: one swipe moves to the next scene and waits there. P.to is where the page is gliding.
-const P={on:0,pos:0,to:0,v:0,at:-1,dir:1,come:0,seen:0,size:0,up:0,set:0,idle:0,touch:0};
-const glideTo=(y,at,dir)=>{if(!P.on){P.on=1;P.pos=scrollY;P.v=0;P.set=scrollY}P.to=y;P.at=at;P.dir=dir;P.come=0};
-const glide=dt=>{if(!P.on)return;if(Math.abs(scrollY-P.set)>4){P.on=0;return} // something else moved the page
-  const v=P.pos/S0.hero*END,mid=KNOTS.some((k,i)=>i%2&&v>k[0]&&v<KNOTS[i+1]?.[0]),top=S0.vh*(P.pos>=S0.hero?12:mid?1.05:3.4),far=P.to-P.pos,want=Math.max(-top,Math.min(top,far/.11));
+const P={on:0,pos:0,to:0,v:0,at:-1,dir:1,come:0,seen:0,size:0,up:0,soft:0,hand:0,set:0,idle:0,touch:0};
+const halt=()=>{if(P.on&&P.soft)scrollTo({top:P.pos,behavior:'instant'});P.on=P.soft=P.hand=0};
+const glideTo=(y,at,dir)=>{const soft=lite&&y<=S0.hero&&scrollY<=S0.hero;if(P.on&&P.soft&&!soft){scrollTo({top:P.pos,behavior:'instant'});P.set=scrollY}if(!P.on){P.on=1;P.pos=scrollY;P.v=0;P.set=scrollY}P.soft=soft;P.hand=0;P.to=y;P.at=at;P.dir=dir;P.come=0};
+const glide=dt=>{if(!P.on)return;if(Math.abs(scrollY-P.set)>4){P.on=P.soft=P.hand=0;return}
+  if(P.hand){const go=(P.to-P.pos)*(1-Math.exp(-dt/.035));P.pos+=go;P.v=dt?go/dt:0;return} // follow the finger // something else moved the page
+  const v=P.pos/S0.hero*END,mid=KNOTS.some((k,i)=>i%2&&v>k[0]&&v<KNOTS[i+1]?.[0]),top=S0.vh*(P.pos>=S0.hero?12:mid?(lite?1.7:1.05):3.4),far=P.to-P.pos,want=Math.max(-top,Math.min(top,far/.11));
   P.v+=(want-P.v)*(1-Math.exp(-dt/.07));let go=P.v*dt;if(Math.abs(go)>Math.abs(far))go=far;P.pos+=go;
   if(P.at>=0&&!P.come&&P.pos>=edge(P.at,-1)-1&&P.pos<=edge(P.at,1)+1)P.come=performance.now();
   if(Math.abs(P.to-P.pos)<.4)P.pos=P.to;
-  scrollTo({top:P.pos,behavior:'instant'});P.set=scrollY;if(P.pos===P.to&&Math.abs(P.v)<40){P.on=0;clearTimeout(P.idle);P.idle=setTimeout(settle,130)}};
+  const done=P.pos===P.to&&(P.soft||Math.abs(P.v)<40);if(!P.soft||done){scrollTo({top:P.pos,behavior:'instant'});P.set=scrollY}if(done){P.on=P.soft=0;clearTimeout(P.idle);P.idle=setTimeout(settle,130)}};
 if(!still)heroBox.addEventListener('wheel',e=>{
   if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!S0.hero||!e.cancelable)return;
   const y=P.on?P.pos:scrollY,d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?S0.vh:1),dir=Math.sign(d),n=performance.now(),at=e.timeStamp;if(!d||y>S0.hero+S0.vh*.9||(dir<0&&y<=0))return;
@@ -484,7 +519,7 @@ if(!still)heroBox.addEventListener('wheel',e=>{
 const settle=()=>{if(P.on||P.touch||!S0.hero)return;const y=scrollY,v=y/S0.hero*END;for(let i=0;i<4;i++){const a=i?KNOTS[i*2+1][0]:6,b=KNOTS[i*2+2][0];if(v>a+.5&&v<b-.5){const u=(v-a)/(b-a),n=P.dir>0?(u>.07?i+1:i):(u<.93?i:i+1),t=px(STOPS[n]);glideTo(t,n,n>i?1:-1);return}}};
 if(!still){let was=scrollY;
   addEventListener('scroll',()=>{const y=scrollY;if(!P.on&&Math.abs(y-was)>.5)P.dir=y>was?1:-1;was=y;clearTimeout(P.idle);P.idle=setTimeout(settle,170)},{passive:true});
-  addEventListener('touchstart',()=>{P.touch=1;if(scrollY>=S0.hero)P.on=0},{passive:true});
+  addEventListener('touchstart',()=>{P.touch=1;if(scrollY>=S0.hero)halt()},{passive:true});
   ['touchend','touchcancel'].forEach(t=>addEventListener(t,e=>{if(e.touches.length)return;P.touch=0;clearTimeout(P.idle);P.idle=setTimeout(settle,170)},{passive:true}));
   addEventListener('keydown',e=>{const k=e.key,down=k==='PageDown'||k===' '&&!e.shiftKey,up=k==='PageUp'||k===' '&&e.shiftKey;if(!(down||up)||e.target.closest('a,button,input,summary')||scrollY>=S0.hero)return;
     const v=Math.round(scrollY/S0.hero*END),t=down?STOPS.find(s=>s>v+30):STOPS.findLast(s=>s<v-30);if(t===undefined)return;e.preventDefault();const i=STOPS.indexOf(t);glideTo(px(t),i,down?1:-1)})}
@@ -493,10 +528,10 @@ let F=null;
 if(!still){heroBox.addEventListener('touchstart',e=>{F=e.touches.length===1&&S0.hero&&scrollY<S0.hero-1?{x:e.touches[0].clientX,y:e.touches[0].clientY,go:0,d:0}:null},{passive:true});
   heroBox.addEventListener('touchmove',e=>{if(!F||F.go<0)return;const t=e.touches[0],d=F.y-t.clientY;
     if(!F.go){const dir=Math.sign(d),y=P.on?P.pos:scrollY;if(!d&&t.clientX===F.x)return;
-      if(e.touches.length>1||!e.cancelable||Math.abs(t.clientX-F.x)>Math.abs(d)||(dir<0&&y<=2)||(dir>0&&y>=edge(4,-1)-1)){F.go=-1;P.on=0;return} // let the browser handle these
+      if(e.touches.length>1||!e.cancelable||Math.abs(t.clientX-F.x)>Math.abs(d)||(dir<0&&y<=2)||(dir>0&&y>=edge(4,-1)-1)){F.go=-1;halt();return} // let the browser handle these
       F.dir=dir;F.from=y;F.back=y;for(let i=0;i<5;i++)if(y>=edge(i,-1)-1&&y<=edge(i,1)+1){F.from=edge(i,dir);F.back=px(STOPS[i])}
       F.next=dir>0?STOPS.findIndex(s=>px(s)>F.from+1):STOPS.findLastIndex(s=>px(s)<F.from-1);F.end=px(STOPS[F.next]);F.go=1}
-    if(e.cancelable)e.preventDefault();F.d=d*F.dir;const to=F.from+Math.max(0,F.d)*1.25*F.dir;glideTo(F.dir>0?Math.min(to,F.end):Math.max(to,F.end),-1,F.dir)},{passive:false});
+    if(e.cancelable)e.preventDefault();F.d=d*F.dir;const to=F.from+Math.max(0,F.d)*1.25*F.dir;glideTo(F.dir>0?Math.min(to,F.end):Math.max(to,F.end),-1,F.dir);P.hand=1},{passive:false});
   const lift=()=>{if(F?.go>0)F.d>18?glideTo(F.end,F.next,F.dir):glideTo(F.back,-1,-F.dir);F=null};heroBox.addEventListener('touchend',lift);heroBox.addEventListener('touchcancel',lift)}
 // Measuring collapses some sections for an instant. Holding the page height meanwhile stops the browser from scrolling back.
 const measure=()=>{const b=document.body,y=scrollY;b.style.minHeight=b.offsetHeight+'px';fit();b.style.minHeight='';if(Math.abs(scrollY-y)>1&&document.documentElement.scrollHeight-innerHeight>=y)scrollTo({top:y,behavior:'instant'})};
@@ -514,21 +549,21 @@ const fit=()=>{const viewH=probe.offsetHeight||innerHeight;spaces();jobs.forEach
   [['experience',BLACK],['work',brown(.6)],['projects',BLACK],['certs',BROWN],['education',BLACK],['skills',brown(.5)],['contact',BLACK]].forEach(([id,c])=>{const e=$(id),a=topOf(e);S0.keys.push([a-S0.vh*.35,c],[Math.max(a-S0.vh*.34,a+e.offsetHeight-S0.vh*.8),c])});
   S0.keys.sort((a,b)=>a[0]-b[0]);S0.line=topOf(line);S0.lh=line.offsetHeight;S0.rows=rows.map(topOf);S0.stack=getComputedStyle(jobs[0]).position==='sticky';
   S0.sec=links.map(a=>topOf($(a.hash.slice(1))));S0.dirty=1};
-const scrollStep=()=>{
+const scrollStep=dt=>{
   const goal=P.on?P.pos:scrollY;if(!S0.dirty&&Math.abs(goal-S0.y)<.3)return;
-  S0.y=P.on||S0.y<0||Math.abs(goal-S0.y)<.6?goal:S0.y+(goal-S0.y)*.16;S0.dirty=0;
+  S0.y=P.on||S0.y<0||Math.abs(goal-S0.y)<.6?goal:S0.y+(goal-S0.y)*(1-Math.exp(-dt/(lite?.04:.095)));S0.dirty=0;
   const y=S0.y,{vh,w}=S0;H.y=y;dye(y);
   nav.style.setProperty('--read',clamp(y/S0.max));
-  const at=y>S0.max-4?links.length-1:S0.sec.findLastIndex(v=>v<y+vh*.4);links.forEach((a,i)=>i===at?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'));
+  const at=y>S0.max-4?links.length-1:S0.sec.findLastIndex(v=>v<y+vh*.4);if(at!==S0.at){S0.at=at;links.forEach((a,i)=>i===at?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
   H.g=sceneAt(y);
   if(y<S0.hero+vh){const o=smooth(0,.62,H.g);heroText.style.transform=`translate3d(0,${-o*vh*.12}px,0) scale(${1+o*o*3.2})`;heroText.style.opacity=1-smooth(.18,.6,H.g);heroText.style.visibility=H.g>.6?'hidden':'visible';
-    scenes.forEach((c,i)=>{const d=H.g-(i+1),v=i===3&&d>0?1:1-smooth(.32,.5,Math.abs(d));c.style.opacity=v;c.style.visibility=v?'visible':'hidden';c.style.transform=`translate3d(${-d*w*.5}px,0,0) scale(${1+Math.max(0,d)*.5})`;
+    scenes.forEach((c,i)=>{const d=H.g-(i+1),v=i===3&&d>0?1:1-smooth(.32,.5,Math.abs(d));if(c._d===d||!v&&c._v===0)return;c._d=d;c._v=v;c.style.opacity=v;c.style.visibility=v?'visible':'hidden';c.style.transform=`translate3d(${-d*w*.5}px,0,0) scale(${1+Math.max(0,d)*.5})`;
       [...c.lastElementChild.children].forEach((r,n)=>{const q=1-smooth(-.42+n*.06,-.2+n*.06,d);r.style.opacity=1-q;r.style.translate=`${q*90}px 0`})}); // lines arrive one after another
-    modes.forEach((b,i)=>b.setAttribute('aria-pressed',H.g>.5&&Math.round(H.g)===i+1))}
+    const now=H.g>.5?Math.round(H.g):0;if(now!==S0.now){S0.now=now;modes.forEach((b,i)=>b.setAttribute('aria-pressed',now===i+1))}}
   if(S0.slide&&y>S0.rail-vh&&y<S0.rail+S0.run+vh){const x=clamp((y-S0.rail+61)/S0.run)*S0.slide;track.style.translate=`${-x}px 0`;
     panels.forEach((a,i)=>{const d=Math.max(-1,Math.min(1,(S0.pan[i][0]+S0.pan[i][1]/2-x-w/2)/w));a.style.transform=`rotateY(${-d*34}deg) scale(${1-Math.abs(d)*.14})`})}
-  parts.forEach(p=>{const pos=(p.top-y)/vh, q=(1-Math.cos(clamp((pos-p.to)/(p.from-p.to))*Math.PI))/2;if(q!==p.q||S0.w!==p.w){p.q=q;p.w=S0.w;p.fn(p.el,q,p.i,w)}});
-  jobs.forEach((j,i)=>{const n=S0.anc[i+1],c=S0.stack&&n?clamp(1-(n-y-100)/(vh*.75)):0;j.style.scale=1-c*.06;j.style.filter=c?`brightness(${1-c*.35})`:''});
+  parts.forEach(p=>{const pos=(p.top-y)/vh, q=(1-Math.cos(clamp((pos-p.to)/(p.from-p.to))*Math.PI))/2;if(q!==p.q||S0.w!==p.w){p.q=q;p.w=S0.w;const on=q>0&&q<1;if(on!==p.on){p.on=on;p.el.style.willChange=on?'translate,scale,rotate':''}p.fn(p.el,q,p.i,w)}});
+  jobs.forEach((j,i)=>{const n=S0.anc[i+1],c=S0.stack&&n?clamp(1-(n-y-100)/(vh*.75)):0;if(c===j._c)return;j._c=c;j.style.scale=1-c*.06;j.style.filter=c?`brightness(${1-c*.35})`:''});
   const mark=y+vh*.62;line.style.setProperty('--read',clamp((mark-S0.line-36)/(S0.lh-56)));rows.forEach((r,i)=>r.classList.toggle('lit',mark>S0.rows[i]+30));
 };
 const jump=(y,soft=true)=>scrollTo({top:y,behavior:soft?'smooth':'instant'});
@@ -538,17 +573,18 @@ const toPanel=(a,soft)=>{const i=panels.indexOf(a);if(!S0.slide||i<0)return fals
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#p-"]');if(a&&toPanel($(a.hash.slice(1)),true))e.preventDefault()});
 track.addEventListener('focusin',e=>{if(e.target.matches(':focus-visible'))toPanel(e.target.closest('article'),false);hold.scrollLeft=0});
 if(still){rows.forEach(r=>r.classList.add('lit'));spaces()}
-else{const pageWatch=new ResizeObserver(measure);pageWatch.observe(document.body);addEventListener('resize',measure);document.fonts?.ready.then(measure);measure()}
+else{const pageWatch=new ResizeObserver(measure);pageWatch.observe(document.body);addEventListener('resize',()=>{if(innerWidth!==S0.w||Math.abs((probe.offsetHeight||innerHeight)-S0.vh)>1)measure()}); // ignore the phone's address bar
+  document.fonts?.ready.then(measure);measure()}
 
 const live=new Set(), all=[...document.querySelectorAll('canvas')].map(el=>{
-  const o={el,g:el.getContext('2d'),f:draw[el.dataset.v||el.id],m:{on:0,x:0,y:0}}, host=el.id==='hero'?el.closest('.hero'):el;
+  const gpu=el.id==='hero'&&!still?heroGL(el):null;const o={el,gpu,g:gpu?null:el.getContext('2d'),f:draw[el.dataset.v||el.id],m:{on:0,x:0,y:0}}, host=el.id==='hero'?el.closest('.hero'):el;
   host.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect();o.m={on:1,x:e.clientX-r.left,y:e.clientY-r.top}});
   host.addEventListener('pointerleave',()=>o.m.on=0);el._o=o;return o});
-const paint=(o,t)=>{const w=o.el.clientWidth,h=o.el.clientHeight;if(!w||!h)return;o.g.setTransform(o.d,0,0,o.d,0,0);o.g.clearRect(0,0,w,h);o.f(o.g,w,h,t,o.m)};
-const sizeWatch=new ResizeObserver(es=>es.forEach(({target:c})=>{const o=c._o;o.d=Math.min(2,devicePixelRatio||1);c.width=c.clientWidth*o.d;c.height=c.clientHeight*o.d;paint(o,still?7:performance.now()/1000)}));
+const paint=(o,t)=>{const w=o.el.clientWidth,h=o.el.clientHeight;if(!w||!h)return;if(o.gpu)return o.f(null,w,h,t,o.m,o);o.g.setTransform(o.d,0,0,o.d,0,0);o.g.clearRect(0,0,w,h);o.f(o.g,w,h,t,o.m)};
+const sizeWatch=new ResizeObserver(es=>es.forEach(({target:c})=>{const o=c._o;o.d=Math.min(lite&&!o.gpu?1.5:2,devicePixelRatio||1);c.width=c.clientWidth*o.d;c.height=c.clientHeight*o.d;paint(o,still?7:performance.now()/1000)}));
 const seeWatch=new IntersectionObserver(es=>es.forEach(e=>live[e.isIntersecting?'add':'delete'](e.target._o)));
 all.forEach(o=>{sizeWatch.observe(o.el);seeWatch.observe(o.el)});
-if(!still){let then=0;const loop=n=>{glide(Math.min(.05,(n-then)/1000));then=n;live.forEach(o=>o.d&&paint(o,n/1000));scrollStep();requestAnimationFrame(loop)};requestAnimationFrame(loop)}
+if(!still){let then=0,odd=false;const loop=n=>{const dt=Math.min(.1,(n-then)/1000);then=n;odd=!odd;glide(dt);scrollStep(dt);live.forEach(o=>o.d&&(o.gpu||!lite||odd)&&paint(o,n/1000));requestAnimationFrame(loop)};requestAnimationFrame(loop)}
 
 const setCtx=on=>{$('demo').classList.toggle('on',on);$('alone').setAttribute('aria-pressed',!on);$('ctx').setAttribute('aria-pressed',on);$('score').textContent=on?'+1.00':'−0.02';
   $('read').textContent=on?'A language model that also reads the question calls it fully hawkish: no pause is coming. S&P 500 futures fell 0.37% in the next minute.':'A model that reads only this sentence calls it neutral. It contains no typical hawkish words.'};
