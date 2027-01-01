@@ -466,7 +466,7 @@ const glide=dt=>{if(!P.on)return;if(Math.abs(scrollY-P.set)>4){P.on=0;return} //
   P.v+=(want-P.v)*(1-Math.exp(-dt/.07));let go=P.v*dt;if(Math.abs(go)>Math.abs(far))go=far;P.pos+=go;
   if(P.at>=0&&!P.come&&P.pos>=edge(P.at,-1)-1&&P.pos<=edge(P.at,1)+1)P.come=performance.now();
   if(Math.abs(P.to-P.pos)<.4)P.pos=P.to;
-  scrollTo({top:P.pos,behavior:'instant'});P.set=scrollY;if(P.pos===P.to&&Math.abs(P.v)<40)P.on=0};
+  scrollTo({top:P.pos,behavior:'instant'});P.set=scrollY;if(P.pos===P.to&&Math.abs(P.v)<40){P.on=0;clearTimeout(P.idle);P.idle=setTimeout(settle,130)}};
 if(!still)heroBox.addEventListener('wheel',e=>{
   if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!S0.hero||!e.cancelable)return;
   const y=P.on?P.pos:scrollY,d=e.deltaY*(e.deltaMode===1?33:e.deltaMode===2?S0.vh:1),dir=Math.sign(d),n=performance.now(),at=e.timeStamp;if(!d||y>S0.hero+S0.vh*.9||(dir<0&&y<=0))return;
