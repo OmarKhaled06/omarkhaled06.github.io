@@ -271,7 +271,7 @@ p{margin:0;max-width:64ch}a{color:inherit}canvas{display:block;width:100%}
 .chips button{min-height:46px;padding:0 18px;border-radius:23px;border:1.5px solid #eaf4f14d;background:none;color:var(--ink);font:600 16px/1 Archivo,Arial,sans-serif;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
 .chips button:hover{border-color:var(--gold)}.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2b1d00}
 .used{background:var(--deep);border-radius:10px;padding:clamp(20px,3vw,32px);min-height:250px}
-.used ul{list-style:none;margin:12px 0 0;padding:0}.used a{display:block;text-decoration:none;padding:13px 0;border-top:1px solid var(--line)}.used a:hover{color:var(--gold)}.used span{display:block;font-size:15px;color:var(--soft);line-height:1.4}
+.used ul{list-style:none;margin:12px 0 0;padding:0}.used a{display:block;text-decoration:none;padding:13px 0;border-top:1px solid var(--line)}.used a:hover{color:var(--gold)}.used b{display:flex;justify-content:space-between;align-items:baseline;gap:16px}.used i{font:600 14px/1.4 Archivo,Arial,sans-serif;color:var(--gold);white-space:nowrap}.used span{display:block;font-size:15px;color:var(--soft);line-height:1.4}
 </style>
 <section class="band skills" id="skills"><div class="in">
   <h2>Skills, with proof</h2><p class="soft">Pick a skill to see where I used it.</p>
@@ -595,7 +595,7 @@ const setCtx=on=>{$('demo').classList.toggle('on',on);$('alone').setAttribute('a
   $('read').textContent=on?'A language model that also reads the question calls it fully hawkish: no pause is coming. S&P 500 futures fell 0.37% in the next minute.':'A model that reads only this sentence calls it neutral. It contains no typical hawkish words.'};
 $('alone').onclick=()=>setCtx(false);$('ctx').onclick=()=>setCtx(true);
 
-const W={th:['work','Fed thesis'],hk:['hackathon','Finance hackathon'],cc:['m-cc','CampusCare'],aw:['m-aws','Self-scaling AWS web app'],hr:['m-hr','HR database'],as:['m-as','Auto Sadad'],sx:['m-sx','Rocket landing capstone'],sk:['m-sk','Stock data collector'],it:['e-it','Al Futtaim internship'],dw:['p-dw','Retail data warehouse'],sg:['p-seg','Credit card clustering'],st:['p-st','Startup failure prediction'],cb:['p-cb','Citi Bike trips'],lk:['e-link','Link Development internship'],bk:['e-bank','Al Arab Bank internship'],ct:['certs','Certificate'],fy:['finyology','FinYology competition']};
+const W={th:['work','When the Fed Speaks','Bachelor thesis'],hk:['hackathon','Data Science for Financial Analysis','Hackathon'],cc:['m-cc','CampusCare','Project'],aw:['m-aws','Self-scaling AWS web app','Project'],hr:['m-hr','HR database','Project'],as:['m-as','Auto Sadad','Project'],sx:['m-sx','Rocket landing prediction','Project'],sk:['m-sk','Stock data collector','Project'],it:['e-it','Al Futtaim Group','Internship'],dw:['p-dw','Retail data warehouse','Project'],sg:['p-seg','Credit card clustering','Project'],st:['p-st','Startup failure prediction','Project'],cb:['p-cb','Citi Bike trips','Project'],lk:['e-link','Link Development','Internship'],bk:['e-bank','Al Arab Bank','Internship'],ca:['certs','AWS Academy Cloud Foundations','Certificate'],cs:['certs','SAP Business Data Cloud','Certificate'],fy:['finyology','FinYology','Competition']};
 const S={
  'Python':{th:'The full pipeline, from audio to regression',hk:'Stock screening and backtest',sg:'Clustering and charts',st:'Cleaning, features and models',cb:'Large-scale analysis with PySpark',sx:'Data collection, maps and models'},
  'Machine learning':{sg:'K-Means, hierarchical and Gaussian mixture clustering',st:'Decision tree, random forest and XGBoost',sx:'Four models compared and tuned'},
@@ -607,11 +607,11 @@ const S={
  'Power BI':{dw:'Four interactive dashboards',lk:'AI-assisted performance reports',bk:'Credit exposure dashboards',hr:'Training and performance dashboards'},
  'ETL and data modeling':{lk:'Data models and pipelines for enterprise systems',dw:'Three-layer warehouse with star schemas'},
  'PySpark':{cb:'1.3 million trip records'},
- 'AWS':{aw:'EC2, RDS, S3, load balancing and auto scaling',ct:'AWS Academy Cloud Foundations, 2025'},
+ 'AWS':{aw:'EC2, RDS, S3, load balancing and auto scaling',ca:'Core cloud services, security, architecture and pricing'},
  'Web and mobile apps':{cc:'Led a team of six; React Native and Node.js',as:'Bill payment app built with a team'},
- 'SAP':{ct:'SAP Business Data Cloud, 2025'}};
+ 'SAP':{cs:'Business data brought together for analytics and AI'}};
 const pick=n=>{$('chips').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===n));
-  $('used').innerHTML=`<h3>${n}</h3><ul>`+Object.entries(S[n]).map(([k,v])=>`<li><a href="#${W[k][0]}"><b>${W[k][1]}</b><span>${v}</span></a></li>`).join('')+'</ul>'};
+  $('used').innerHTML=`<h3>${n}</h3><ul>`+Object.entries(S[n]).map(([k,v])=>`<li><a href="#${W[k][0]}"><b>${W[k][1]}<i>${W[k][2]}</i></b><span>${v}</span></a></li>`).join('')+'</ul>'};
 $('chips').innerHTML=Object.keys(S).map(n=>`<button type="button">${n}</button>`).join('');
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)pick(b.textContent)};pick('Python');
 
